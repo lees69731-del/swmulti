@@ -8,30 +8,11 @@ st.set_page_config(
     layout="wide",
 )
 
-st.markdown(
-    """
-    <style>
-    [data-testid="stSidebar"] {
-        min-width: 330px;
-        max-width: 360px;
-    }
-    [data-testid="stSidebar"] button {
-        padding-left: 0.25rem;
-        padding-right: 0.25rem;
-        white-space: nowrap;
-        font-size: 0.85rem;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 
 def clean_text(text: str) -> str:
     if not isinstance(text, str):
         return ""
     text = text.replace("\\n", "\n")
-    # [심화 #2], [심화#2], [심화 2], [복습 #4], [복습#4], [복습 4] 등 유사 태그 일괄 제거
     text = re.sub(r"\[(?:심화|복습)\s*#?\s*\d*[^\]]*\]\s*", "", text)
     return text.strip()
 
@@ -1484,6 +1465,85 @@ def go_to_question(target_num: int, total_q: int) -> None:
     st.session_state.current_q_num = max(1, min(total_q, target_num))
 
 
+def get_question_status(q: dict) -> str:
+    """
+    반환값:
+    - "ungraded": 아직 채점/제출 전
+    - "correct": 객관식 정답
+    - "wrong": 객관식 오답 (또는 미선택 채점)
+    - "essay_done": 서술/분석형 확인 완료
+    """
+    qn = q["q_num"]
+    is_graded = (qn in st.session_state.mix_graded_q) or st.session_state.mix_submitted
+    if not is_graded:
+        return "ungraded"
+
+    if q["q_type"] == "객관식":
+        chosen = st.session_state.mix_mcq_ans.get(qn)
+        return "correct" if chosen == q["answer"] else "wrong"
+
+    return "essay_done"
+
+
+def build_grid_color_css(items: list[dict], seed: int, cur_q_num: int) -> str:
+    rules = [
+        """
+        [data-testid="stSidebar"] {
+            min-width: 330px;
+            max-width: 360px;
+        }
+        [data-testid="stSidebar"] button {
+            padding-left: 0.2rem;
+            padding-right: 0.2rem;
+            white-space: nowrap;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        """
+    ]
+
+    color_map = {
+        "correct": ("#16a34a", "#15803d", "#ffffff"),   # 초록 (정답)
+        "wrong": ("#dc2626", "#b91c1c", "#ffffff"),     # 빨강 (오답)
+        "essay_done": ("#2563eb", "#1d4ed8", "#ffffff"),# 파랑 (서술 확인)
+    }
+
+    for q in items:
+        qn = q["q_num"]
+        status = get_question_status(q)
+        key_name = f"q_grid_{seed}_{qn}"
+        is_current = qn == cur_q_num
+
+        if status in color_map:
+            bg, hover_bg, fg = color_map[status]
+            border_css = "2.5px solid #facc15;" if is_current else f"1px solid {hover_bg};"
+            rules.append(
+                f"""
+                [data-testid="stSidebar"] .st-key-{key_name} button {{
+                    background-color: {bg} !important;
+                    color: {fg} !important;
+                    border: {border_css}
+                }}
+                [data-testid="stSidebar"] .st-key-{key_name} button:hover {{
+                    background-color: {hover_bg} !important;
+                    color: {fg} !important;
+                }}
+                """
+            )
+        elif is_current:
+            rules.append(
+                f"""
+                [data-testid="stSidebar"] .st-key-{key_name} button {{
+                    border: 2.5px solid #f59e0b !important;
+                    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+                }}
+                """
+            )
+
+    return "<style>" + "\n".join(rules) + "</style>"
+
+
 def get_option_explanations(q: dict) -> list[tuple[str, str, bool, str]]:
     ans = q["answer"]
     base_exp = q["explanation"]
@@ -1570,13 +1630,14 @@ with st.sidebar:
 
     items = st.session_state.mix_items
     total_q = len(items)
+    cur_num = st.session_state.get("current_q_num", 1)
+    if total_q > 0 and (cur_num < 1 or cur_num > total_q):
+        cur_num = 1
+        st.session_state.current_q_num = 1
+
+    st.markdown(build_grid_color_css(items, st.session_state.mix_seed, cur_num), unsafe_allow_html=True)
 
     if total_q > 0:
-        cur_num = st.session_state.get("current_q_num", 1)
-        if cur_num < 1 or cur_num > total_q:
-            cur_num = 1
-            st.session_state.current_q_num = 1
-
         q_labels = [
             f"{q['q_num']:02d}번 [{q['q_type'][:2]}] - {q['chapter']}" for q in items
         ]
@@ -1605,19 +1666,25 @@ with st.sidebar:
                 go_to_question(st.session_state.current_q_num + 1, total_q)
                 st.rerun()
 
-        st.caption("문항 번호 바로가기 (채점 완료: ✅)")
+        st.caption("문항 번호 바로가기 (🟢 정답 · 🔴 오답 · 🔵 서술확인)")
         grid_cols = st.columns(5)
         for idx, q in enumerate(items):
             qn_item = q["q_num"]
-            is_done = qn_item in st.session_state.mix_graded_q or st.session_state.mix_submitted
-            btn_text = f"{qn_item:02d} ✅" if is_done else f"{qn_item:02d}"
+            status = get_question_status(q)
+            badge_map = {
+                "correct": f"{qn_item:02d}🟢",
+                "wrong": f"{qn_item:02d}🔴",
+                "essay_done": f"{qn_item:02d}🔵",
+                "ungraded": f"{qn_item:02d}",
+            }
+            btn_text = badge_map[status]
             col_obj = grid_cols[idx % 5]
             with col_obj:
                 if st.button(
                     btn_text,
                     key=f"q_grid_{st.session_state.mix_seed}_{qn_item}",
                     use_container_width=True,
-                    type="primary" if qn_item == st.session_state.current_q_num else "secondary",
+                    type="primary" if status == "ungraded" and qn_item == st.session_state.current_q_num else "secondary",
                 ):
                     go_to_question(qn_item, total_q)
                     st.rerun()
