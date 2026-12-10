@@ -1547,14 +1547,22 @@ def build_grid_color_css(items: list[dict], seed: int, cur_q_num: int) -> str:
 def get_option_explanations(q: dict) -> list[tuple[str, str, bool, str]]:
     ans = q["answer"]
     base_exp = q["explanation"]
+    opt_exps = q.get("option_explanations", {})
+    opt_sums = q.get("option_summaries", {})
     result = []
     for idx, opt in enumerate(q["options"]):
         sym = CIRCLE_NUMS[idx] if idx < len(CIRCLE_NUMS) else f"({idx + 1})"
         is_correct = opt == ans
-        if is_correct:
-            detail = f"**정답 선택지** — {base_exp}"
+        custom_exp = opt_exps.get(opt) if isinstance(opt_exps, dict) else None
+        custom_sum = opt_sums.get(opt) if isinstance(opt_sums, dict) else None
+        if custom_exp:
+            detail = clean_text(str(custom_exp))
+            if custom_sum and clean_text(str(custom_sum)) not in detail:
+                detail = f"{detail} *(요약: {clean_text(str(custom_sum))})*"
+        elif is_correct:
+            detail = f"정답 선택지 — {base_exp}"
         else:
-            detail = f"**오답 선택지** — 정답은 **{ans}**입니다. ({base_exp})"
+            detail = f"오답 선택지 (정답: **{ans}**)"
         result.append((sym, opt, is_correct, detail))
     return result
 
@@ -1803,6 +1811,7 @@ for q in visible_items:
                     for sym, opt, is_corr, detail in get_option_explanations(q):
                         prefix = "✅ " if is_corr else "❌ "
                         st.markdown(f"{prefix}**{sym} {opt}** — {detail}")
+                    st.caption(f"💡 문항 핵심 해설: {q['explanation']}")
 
         else:
             prev_txt = st.session_state.mix_essay_ans.get(qn, "")
