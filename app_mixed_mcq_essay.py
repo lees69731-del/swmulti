@@ -1461,6 +1461,18 @@ TOTAL_COUNT = len(MIXED_ITEMS)
 CIRCLE_NUMS = ["①", "②", "③", "④"]
 
 
+def go_to_question(target_num: int, total_q: int) -> None:
+    clamped = max(1, min(total_q, target_num))
+    st.session_state.current_q_num = clamped
+    items = st.session_state.get("mix_items", [])
+    seed = st.session_state.get("mix_seed", 0)
+    if items and 1 <= clamped <= len(items):
+        q = items[clamped - 1]
+        st.session_state[f"jump_q_selectbox_{seed}"] = (
+            f"{q['q_num']:02d}번 [{q['q_type'][:2]}] - {q['chapter']}"
+        )
+
+
 def get_option_explanations(q: dict) -> list[tuple[str, str, bool, str]]:
     ans = q["answer"]
     base_exp = q["explanation"]
@@ -1504,13 +1516,19 @@ def build_mixed_session(mode: str, chapter: str) -> None:
             entry["options"] = opts
         session_list.append(entry)
 
+    new_seed = random.randint(100000, 999999)
     st.session_state.mix_items = session_list
     st.session_state.mix_mcq_ans = {}
     st.session_state.mix_essay_ans = {}
     st.session_state.mix_graded_q = set()
     st.session_state.mix_submitted = False
-    st.session_state.mix_seed = random.randint(100000, 999999)
+    st.session_state.mix_seed = new_seed
     st.session_state.current_q_num = 1
+    if session_list:
+        first_q = session_list[0]
+        st.session_state[f"jump_q_selectbox_{new_seed}"] = (
+            f"{first_q['q_num']:02d}번 [{first_q['q_type'][:2]}] - {first_q['chapter']}"
+        )
 
 
 with st.sidebar:
@@ -1556,28 +1574,33 @@ with st.sidebar:
         q_labels = [
             f"{q['q_num']:02d}번 [{q['q_type'][:2]}] - {q['chapter']}" for q in items
         ]
-        selected_label = st.selectbox(
+        sb_key = f"jump_q_selectbox_{st.session_state.mix_seed}"
+        if sb_key not in st.session_state:
+            st.session_state[sb_key] = q_labels[cur_num - 1]
+
+        def on_selectbox_change() -> None:
+            picked_val = st.session_state.get(sb_key)
+            if picked_val in q_labels:
+                st.session_state.current_q_num = q_labels.index(picked_val) + 1
+
+        st.selectbox(
             "문항 선택 이동",
             options=q_labels,
-            index=cur_num - 1,
-            key="jump_q_selectbox",
+            key=sb_key,
+            on_change=on_selectbox_change,
         )
-        selected_num = q_labels.index(selected_label) + 1
-        if selected_num != st.session_state.current_q_num:
-            st.session_state.current_q_num = selected_num
-            st.rerun()
 
         nav_l, nav_r = st.columns(2)
         with nav_l:
-            if st.button("⬅️ 이전 문항", use_container_width=True, disabled=st.session_state.current_q_num <= 1):
-                st.session_state.current_q_num -= 1
+            if st.button("⬅️ 이전 문항", key="sb_prev_q", use_container_width=True, disabled=st.session_state.current_q_num <= 1):
+                go_to_question(st.session_state.current_q_num - 1, total_q)
                 st.rerun()
         with nav_r:
-            if st.button("다음 문항 ➡️", use_container_width=True, disabled=st.session_state.current_q_num >= total_q):
-                st.session_state.current_q_num += 1
+            if st.button("다음 문항 ➡️", key="sb_next_q", use_container_width=True, disabled=st.session_state.current_q_num >= total_q):
+                go_to_question(st.session_state.current_q_num + 1, total_q)
                 st.rerun()
 
-        st.caption("문항 번호 바로가기 (채점됨: ✅ / 미채점: ·)")
+        st.caption("문항 번호 바로가기 (채점됨: ✅)")
         grid_cols = st.columns(6)
         for idx, q in enumerate(items):
             qn_item = q["q_num"]
@@ -1592,7 +1615,7 @@ with st.sidebar:
                     use_container_width=True,
                     type="primary" if qn_item == st.session_state.current_q_num else "secondary",
                 ):
-                    st.session_state.current_q_num = qn_item
+                    go_to_question(qn_item, total_q)
                     st.rerun()
 
     st.divider()
@@ -1641,12 +1664,14 @@ if display_mode == "한 문항씩 풀기" and visible_items:
     matched = [q for q in visible_items if q["q_num"] == target_qn]
     visible_items = matched if matched else [visible_items[0]]
 
+total_session_q = len(st.session_state.mix_items)
+
 for q in visible_items:
     qn = q["q_num"]
     with st.container(border=True):
         top_l, top_m, top_r = st.columns([1.2, 3.2, 1.4])
         with top_l:
-            st.caption(f"문항 {qn:02d} / {len(st.session_state.mix_items):02d}")
+            st.caption(f"문항 {qn:02d} / {total_session_q:02d}")
         with top_m:
             st.markdown(f"**[{q['q_type']}]**")
         with top_r:
@@ -1674,7 +1699,7 @@ for q in visible_items:
                 args=(qn, w_key, labeled_opts, q["options"]),
             )
 
-            btn_col1, btn_col2, btn_col3 = st.columns([1.5, 1.5, 3.0])
+            btn_col1, btn_col2, btn_col3, btn_col4 = st.columns([1.5, 1.2, 1.2, 2.1])
             with btn_col1:
                 btn_label = "🔄 해설 닫기" if is_instant_checked and not st.session_state.mix_submitted else "✅ 이 문항 바로 채점"
                 if st.button(btn_label, key=f"grade_mcq_btn_{st.session_state.mix_seed}_{qn}", disabled=st.session_state.mix_submitted, use_container_width=True):
@@ -1684,9 +1709,14 @@ for q in visible_items:
                         st.session_state.mix_graded_q.add(qn)
                     st.rerun()
             with btn_col2:
-                if display_mode == "한 문항씩 풀기" and qn < len(st.session_state.mix_items):
-                    if st.button("다음 문항으로 ➡️", key=f"inline_next_{st.session_state.mix_seed}_{qn}", use_container_width=True):
-                        st.session_state.current_q_num = qn + 1
+                if display_mode == "한 문항씩 풀기":
+                    if st.button("⬅️ 이전", key=f"card_mcq_prev_{st.session_state.mix_seed}_{qn}", disabled=qn <= 1, use_container_width=True):
+                        go_to_question(qn - 1, total_session_q)
+                        st.rerun()
+            with btn_col3:
+                if display_mode == "한 문항씩 풀기":
+                    if st.button("다음 ➡️", key=f"card_mcq_next_{st.session_state.mix_seed}_{qn}", disabled=qn >= total_session_q, use_container_width=True):
+                        go_to_question(qn + 1, total_session_q)
                         st.rerun()
 
             if show_result:
@@ -1714,7 +1744,7 @@ for q in visible_items:
             )
             st.session_state.mix_essay_ans[qn] = user_txt
 
-            btn_col1, btn_col2, btn_col3 = st.columns([1.6, 1.5, 2.9])
+            btn_col1, btn_col2, btn_col3, btn_col4 = st.columns([1.6, 1.2, 1.2, 2.0])
             with btn_col1:
                 btn_label = "✏️ 모범답안 닫기" if is_instant_checked and not st.session_state.mix_submitted else "🔍 모범답안 바로 확인"
                 if st.button(btn_label, key=f"grade_essay_btn_{st.session_state.mix_seed}_{qn}", disabled=st.session_state.mix_submitted, use_container_width=True):
@@ -1724,9 +1754,14 @@ for q in visible_items:
                         st.session_state.mix_graded_q.add(qn)
                     st.rerun()
             with btn_col2:
-                if display_mode == "한 문항씩 풀기" and qn < len(st.session_state.mix_items):
-                    if st.button("다음 문항으로 ➡️", key=f"inline_essay_next_{st.session_state.mix_seed}_{qn}", use_container_width=True):
-                        st.session_state.current_q_num = qn + 1
+                if display_mode == "한 문항씩 풀기":
+                    if st.button("⬅️ 이전", key=f"card_essay_prev_{st.session_state.mix_seed}_{qn}", disabled=qn <= 1, use_container_width=True):
+                        go_to_question(qn - 1, total_session_q)
+                        st.rerun()
+            with btn_col3:
+                if display_mode == "한 문항씩 풀기":
+                    if st.button("다음 ➡️", key=f"card_essay_next_{st.session_state.mix_seed}_{qn}", disabled=qn >= total_session_q, use_container_width=True):
+                        go_to_question(qn + 1, total_session_q)
                         st.rerun()
 
             if show_result:
@@ -1738,7 +1773,7 @@ b1, b2, b3 = st.columns([1.2, 1.5, 1.3])
 with b1:
     if display_mode == "한 문항씩 풀기":
         if st.button("⬅️ 이전 문제", key="bottom_prev_q", use_container_width=True, disabled=st.session_state.current_q_num <= 1):
-            st.session_state.current_q_num -= 1
+            go_to_question(st.session_state.current_q_num - 1, total_session_q)
             st.rerun()
 with b2:
     if not st.session_state.mix_submitted:
@@ -1751,6 +1786,6 @@ with b2:
             st.rerun()
 with b3:
     if display_mode == "한 문항씩 풀기":
-        if st.button("다음 문제 ➡️", key="bottom_next_q", use_container_width=True, disabled=st.session_state.current_q_num >= len(st.session_state.mix_items)):
-            st.session_state.current_q_num += 1
+        if st.button("다음 문제 ➡️", key="bottom_next_q", use_container_width=True, disabled=st.session_state.current_q_num >= total_session_q):
+            go_to_question(st.session_state.current_q_num + 1, total_session_q)
             st.rerun()
