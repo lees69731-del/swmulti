@@ -2,7 +2,7 @@ import random
 import streamlit as st
 
 st.set_page_config(
-    page_title="소프트웨어공학 연습문제 120제 (객관식 + 서술/분석형)",
+    page_title="소프트웨어공학 연습문제 (객관식 + 서술/분석형)",
     page_icon="📝",
     layout="wide",
 )
@@ -1415,11 +1415,13 @@ ESSAY_36 = [
     },
 ]
 
-MIXED_120 = [
+MIXED_ITEMS = [
     *[{**item, "q_type": "객관식"} for item in MCQ_84],
     *[{**item, "q_type": "서술/분석형"} for item in ESSAY_36],
 ]
-assert len(MIXED_120) == 120
+MCQ_TOTAL = len(MCQ_84)
+ESSAY_TOTAL = len(ESSAY_36)
+TOTAL_COUNT = len(MIXED_ITEMS)
 
 CIRCLE_NUMS = ["①", "②", "③", "④"]
 
@@ -1433,11 +1435,11 @@ def save_mcq_choice(qn: int, widget_key: str, labeled_opts: list[str], raw_opts:
 
 def build_mixed_session(mode: str, chapter: str) -> None:
     if mode.startswith("전체"):
-        pool = list(MIXED_120)
+        pool = list(MIXED_ITEMS)
     elif mode.startswith("객관식"):
-        pool = [x for x in MIXED_120 if x["q_type"] == "객관식"]
+        pool = [x for x in MIXED_ITEMS if x["q_type"] == "객관식"]
     else:
-        pool = [x for x in MIXED_120 if x["q_type"] == "서술/분석형"]
+        pool = [x for x in MIXED_ITEMS if x["q_type"] == "서술/분석형"]
 
     if chapter != "전체":
         pool = [x for x in pool if x["chapter"] == chapter]
@@ -1460,15 +1462,15 @@ def build_mixed_session(mode: str, chapter: str) -> None:
 
 
 with st.sidebar:
-    st.header("⚙️ 혼합형 120제 설정")
+    st.header("⚙️ 혼합형 문제 설정")
     st.caption("객관식(①~④ 셔플) + 서술/계산/코드/설계 분석형 통합 구성")
 
     sel_mode = st.selectbox(
         "출제 유형 모드",
         [
-            "전체 120제 (객관식 84 + 서술/분석형 36)",
-            "객관식만 풀기 (84제)",
-            "서술/분석형만 풀기 (36제)",
+            f"전체 {TOTAL_COUNT}제 (객관식 {MCQ_TOTAL} + 서술/분석형 {ESSAY_TOTAL})",
+            f"객관식만 풀기 ({MCQ_TOTAL}제)",
+            f"서술/분석형만 풀기 ({ESSAY_TOTAL}제)",
         ],
     )
     sel_chapter = st.selectbox("단원 필터", ["전체", "Ch03. 계획", "Ch04. 요구분석", "Ch05. 설계"])
@@ -1482,7 +1484,9 @@ with st.sidebar:
 
     st.divider()
     total_q = len(st.session_state.mix_items)
-    answered_mcq = sum(1 for q in st.session_state.mix_items if q["q_type"] == "객관식" and q["q_num"] in st.session_state.mix_mcq_ans)
+    answered_mcq = sum(
+        1 for q in st.session_state.mix_items if q["q_type"] == "객관식" and q["q_num"] in st.session_state.mix_mcq_ans
+    )
     answered_essay = sum(
         1
         for q in st.session_state.mix_items
@@ -1500,8 +1504,8 @@ with st.sidebar:
     else:
         review_filter = "전체 문항"
 
-st.title("📚 소프트웨어공학 연습문제 120제 (객관식 + 서술/분석형)")
-st.write("기출·변형 객관식과 계산·코드·다이어그램·UI·설계 서술/분석형을 결합한 **총 120문항**입니다.")
+st.title(f"📚 소프트웨어공학 연습문제 {TOTAL_COUNT}제 (객관식 + 서술/분석형)")
+st.write(f"기출·변형 객관식과 계산·코드·다이어그램·UI·설계 서술/분석형을 결합한 **총 {TOTAL_COUNT}문항**입니다.")
 
 mcq_in_session = [q for q in st.session_state.mix_items if q["q_type"] == "객관식"]
 if st.session_state.mix_submitted and mcq_in_session:
