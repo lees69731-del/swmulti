@@ -8,13 +8,31 @@ st.set_page_config(
     layout="wide",
 )
 
+st.markdown(
+    """
+    <style>
+    [data-testid="stSidebar"] {
+        min-width: 330px;
+        max-width: 360px;
+    }
+    [data-testid="stSidebar"] button {
+        padding-left: 0.25rem;
+        padding-right: 0.25rem;
+        white-space: nowrap;
+        font-size: 0.85rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 
 def clean_text(text: str) -> str:
     if not isinstance(text, str):
         return ""
     text = text.replace("\\n", "\n")
-    text = re.sub(r"\[심화\s*#\d+\]\s*", "", text)
-    text = re.sub(r"\[복습\s*#\d+\]\s*", "", text)
+    # [심화 #2], [심화#2], [심화 2], [복습 #4], [복습#4], [복습 4] 등 유사 태그 일괄 제거
+    text = re.sub(r"\[(?:심화|복습)\s*#?\s*\d*[^\]]*\]\s*", "", text)
     return text.strip()
 
 
@@ -1587,14 +1605,13 @@ with st.sidebar:
                 go_to_question(st.session_state.current_q_num + 1, total_q)
                 st.rerun()
 
-        st.caption("문항 번호 바로가기 (채점됨: ✅)")
-        grid_cols = st.columns(6)
+        st.caption("문항 번호 바로가기 (채점 완료: ✅)")
+        grid_cols = st.columns(5)
         for idx, q in enumerate(items):
             qn_item = q["q_num"]
             is_done = qn_item in st.session_state.mix_graded_q or st.session_state.mix_submitted
-            badge = "✅" if is_done else ""
-            btn_text = f"{qn_item}{badge}"
-            col_obj = grid_cols[idx % 6]
+            btn_text = f"{qn_item:02d} ✅" if is_done else f"{qn_item:02d}"
+            col_obj = grid_cols[idx % 5]
             with col_obj:
                 if st.button(
                     btn_text,
