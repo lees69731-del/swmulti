@@ -1810,8 +1810,13 @@ for q in visible_items:
                 with st.expander("📖 선택지 ①~④ 전체 해설 보기", expanded=True):
                     for sym, opt, is_corr, detail in get_option_explanations(q):
                         prefix = "✅ " if is_corr else "❌ "
-                        st.markdown(f"{prefix}**{sym} {opt}** — {detail}")
-                    st.caption(f"💡 문항 핵심 해설: {q['explanation']}")
+                        if is_corr:
+                            st.markdown(f"{prefix}**{sym} {opt}** — 정답")
+                        elif chosen == opt:
+                            st.markdown(f"{prefix}**{sym} {opt}** — 내가 선택한 오답")
+                        else:
+                            st.markdown(f"{prefix}**{sym} {opt}** — 미선택 보기")
+                    st.markdown(f"💡 **핵심 해설:** {q['explanation']}")
 
         else:
             prev_txt = st.session_state.mix_essay_ans.get(qn, "")
