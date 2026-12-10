@@ -1,4 +1,5 @@
 import random
+import re
 import streamlit as st
 
 st.set_page_config(
@@ -7,7 +8,16 @@ st.set_page_config(
     layout="wide",
 )
 
-MCQ_84 = [
+
+def clean_text(text: str) -> str:
+    if not isinstance(text, str):
+        return ""
+    text = text.replace("\\n", "\n")
+    text = re.sub(r"\[심화\s*#\d+\]\s*", "", text)
+    return text.strip()
+
+
+MCQ_RAW = [
     {
         "chapter": "Ch05. 설계",
         "tag": "정보처리기사 변형",
@@ -1160,7 +1170,7 @@ MCQ_84 = [
     },
 ]
 
-ESSAY_36 = [
+ESSAY_RAW = [
     {
         "chapter": "Ch03. 계획",
         "tag": "서술/계산형",
@@ -1415,15 +1425,55 @@ ESSAY_36 = [
     },
 ]
 
+
+def sanitize_mcq(item: dict) -> dict:
+    return {
+        "chapter": clean_text(item["chapter"]),
+        "tag": clean_text(item["tag"]),
+        "question": clean_text(item["question"]),
+        "answer": clean_text(item["answer"]),
+        "options": [clean_text(o) for o in item["options"]],
+        "explanation": clean_text(item["explanation"]),
+    }
+
+
+def sanitize_essay(item: dict) -> dict:
+    return {
+        "chapter": clean_text(item["chapter"]),
+        "tag": clean_text(item["tag"]),
+        "question": clean_text(item["question"]),
+        "model_answer": clean_text(item["model_answer"]),
+        "key_points": [clean_text(k) for k in item["key_points"]],
+    }
+
+
+MCQ_ITEMS = [sanitize_mcq(x) for x in MCQ_RAW]
+ESSAY_ITEMS = [sanitize_essay(x) for x in ESSAY_RAW]
+
 MIXED_ITEMS = [
-    *[{**item, "q_type": "객관식"} for item in MCQ_84],
-    *[{**item, "q_type": "서술/분석형"} for item in ESSAY_36],
+    *[{**item, "q_type": "객관식"} for item in MCQ_ITEMS],
+    *[{**item, "q_type": "서술/분석형"} for item in ESSAY_ITEMS],
 ]
-MCQ_TOTAL = len(MCQ_84)
-ESSAY_TOTAL = len(ESSAY_36)
+MCQ_TOTAL = len(MCQ_ITEMS)
+ESSAY_TOTAL = len(ESSAY_ITEMS)
 TOTAL_COUNT = len(MIXED_ITEMS)
 
 CIRCLE_NUMS = ["①", "②", "③", "④"]
+
+
+def get_option_explanations(q: dict) -> list[tuple[str, str, bool]]:
+    ans = q["answer"]
+    base_exp = q["explanation"]
+    result = []
+    for idx, opt in enumerate(q["options"]):
+        sym = CIRCLE_NUMS[idx] if idx < len(CIRCLE_NUMS) else f"({idx + 1})"
+        is_correct = opt == ans
+        if is_correct:
+            detail = f"**정답 선택지** — {base_exp}"
+        else:
+            detail = f"**오답 선택지** — 정답은 **{ans}**입니다. ({base_exp})"
+        result.append((sym, opt, is_correct, detail))
+    return result
 
 
 def save_mcq_choice(qn: int, widget_key: str, labeled_opts: list[str], raw_opts: list[str]) -> None:
@@ -1457,8 +1507,10 @@ def build_mixed_session(mode: str, chapter: str) -> None:
     st.session_state.mix_items = session_list
     st.session_state.mix_mcq_ans = {}
     st.session_state.mix_essay_ans = {}
+    st.session_state.mix_graded_q = set()
     st.session_state.mix_submitted = False
     st.session_state.mix_seed = random.randint(100000, 999999)
+    st.session_state.nav_select = 1
 
 
 with st.sidebar:
@@ -1483,13 +1535,56 @@ with st.sidebar:
         st.rerun()
 
     st.divider()
-    total_q = len(st.session_state.mix_items)
+    st.subheader("🧭 문제 이동 패널")
+    items = st.session_state.mix_items
+    total_q = len(items)
+
+    if total_q > 0:
+        q_labels = [
+            f"{q['q_num']:02d}번 [{q['q_type'][:2]}] - {q['chapter']}" for q in items
+        ]
+        current_nav = st.session_state.get("nav_select", 1)
+        if current_nav < 1 or current_nav > total_q:
+            current_nav = 1
+            st.session_state.nav_select = 1
+
+        picked_label = st.selectbox(
+            "바로 이동할 문항 선택",
+            options=q_labels,
+            index=current_nav - 1,
+            key="sidebar_q_jump",
+        )
+        picked_num = q_labels.index(picked_label) + 1
+        if picked_num != st.session_state.nav_select:
+            st.session_state.nav_select = picked_num
+
+        p_prev, p_next = st.columns(2)
+        with p_prev:
+            if st.button("⬅️ 이전 문제", use_container_width=True, disabled=st.session_state.nav_select <= 1):
+                st.session_state.nav_select = max(1, st.session_state.nav_select - 1)
+                st.rerun()
+        with p_next:
+            if st.button("다음 문제 ➡️", use_container_width=True, disabled=st.session_state.nav_select >= total_q):
+                st.session_state.nav_select = min(total_q, st.session_state.nav_select + 1)
+                st.rerun()
+
+        st.markdown(f'<a href="#q-{st.session_state.nav_select}">📍 {st.session_state.nav_select:02d}번 문항 위치로 이동</a>', unsafe_allow_html=True)
+
+        view_mode = st.radio(
+            "문항 표시 방식",
+            ["전체 목록 보기", "선택한 문항만 보기"],
+            key="view_mode_radio",
+        )
+    else:
+        view_mode = "전체 목록 보기"
+
+    st.divider()
     answered_mcq = sum(
-        1 for q in st.session_state.mix_items if q["q_type"] == "객관식" and q["q_num"] in st.session_state.mix_mcq_ans
+        1 for q in items if q["q_type"] == "객관식" and q["q_num"] in st.session_state.mix_mcq_ans
     )
     answered_essay = sum(
         1
-        for q in st.session_state.mix_items
+        for q in items
         if q["q_type"] == "서술/분석형" and st.session_state.mix_essay_ans.get(q["q_num"], "").strip()
     )
     answered_q = answered_mcq + answered_essay
@@ -1523,14 +1618,24 @@ if st.session_state.mix_submitted and review_filter == "객관식 오답 + 서�
         if q["q_type"] == "서술/분석형" or st.session_state.mix_mcq_ans.get(q["q_num"]) != q["answer"]
     ]
 
+if view_mode == "선택한 문항만 보기" and visible_items:
+    target_qn = st.session_state.get("nav_select", 1)
+    matched = [q for q in visible_items if q["q_num"] == target_qn]
+    visible_items = matched if matched else [visible_items[0]]
+
 for q in visible_items:
     qn = q["q_num"]
+    st.markdown(f'<div id="q-{qn}"></div>', unsafe_allow_html=True)
     with st.container(border=True):
         h_left, h_right = st.columns([4.2, 1.4])
         with h_left:
-            st.markdown(f"**{qn:02d}. [{q['q_type']}] {q['question']}**")
+            st.markdown(f"**{qn:02d}. [{q['q_type']}]**")
+            st.write(q["question"])
         with h_right:
             st.caption(f"{q['chapter']} | `{q['tag']}`")
+
+        is_instant_checked = qn in st.session_state.mix_graded_q
+        show_result = is_instant_checked or st.session_state.mix_submitted
 
         if q["q_type"] == "객관식":
             chosen = st.session_state.mix_mcq_ans.get(qn)
@@ -1549,13 +1654,29 @@ for q in visible_items:
                 args=(qn, w_key, labeled_opts, q["options"]),
             )
 
-            if st.session_state.mix_submitted:
+            btn_col1, btn_col2 = st.columns([1.4, 4.6])
+            with btn_col1:
+                btn_label = "🔄 다시 풀기" if is_instant_checked and not st.session_state.mix_submitted else "✅ 이 문항 바로 채점"
+                if st.button(btn_label, key=f"grade_mcq_btn_{st.session_state.mix_seed}_{qn}", disabled=st.session_state.mix_submitted):
+                    if is_instant_checked:
+                        st.session_state.mix_graded_q.discard(qn)
+                    else:
+                        st.session_state.mix_graded_q.add(qn)
+                    st.rerun()
+
+            if show_result:
                 ans_sym = CIRCLE_NUMS[q["options"].index(q["answer"])]
-                if chosen == q["answer"]:
+                if chosen is None:
+                    st.warning(f"선택한 보기가 없습니다. 정답은 **{ans_sym} {q['answer']}** 입니다.")
+                elif chosen == q["answer"]:
                     st.success(f"정답입니다! ({ans_sym} {q['answer']})")
                 else:
                     st.error(f"오답입니다. 정답은 **{ans_sym} {q['answer']}** 입니다.")
-                st.info(f"**해설:** {q['explanation']}")
+
+                with st.expander("📖 선택지 ①~④ 전체 해설 보기", expanded=True):
+                    for sym, opt, is_corr, detail in get_option_explanations(q):
+                        prefix = "✅ " if is_corr else "❌ "
+                        st.markdown(f"{prefix}**{sym} {opt}** — {detail}")
 
         else:
             prev_txt = st.session_state.mix_essay_ans.get(qn, "")
@@ -1568,7 +1689,15 @@ for q in visible_items:
             )
             st.session_state.mix_essay_ans[qn] = user_txt
 
-            if st.session_state.mix_submitted:
+            btn_label = "✏️ 답안 수정하기" if is_instant_checked and not st.session_state.mix_submitted else "🔍 모범답안 바로 확인"
+            if st.button(btn_label, key=f"grade_essay_btn_{st.session_state.mix_seed}_{qn}", disabled=st.session_state.mix_submitted):
+                if is_instant_checked:
+                    st.session_state.mix_graded_q.discard(qn)
+                else:
+                    st.session_state.mix_graded_q.add(qn)
+                st.rerun()
+
+            if show_result:
                 st.success(f"**모범 답안:**\n\n{q['model_answer']}")
                 st.info(f"**핵심 채점 포인트:** {', '.join(q['key_points'])}")
 
@@ -1576,7 +1705,7 @@ st.divider()
 b1, b2 = st.columns(2)
 with b1:
     if not st.session_state.mix_submitted:
-        if st.button("📝 제출 및 정답·모범답안 확인", use_container_width=True, type="primary"):
+        if st.button("📝 전체 제출 및 정답·모범답안 확인", use_container_width=True, type="primary"):
             st.session_state.mix_submitted = True
             st.rerun()
 with b2:
