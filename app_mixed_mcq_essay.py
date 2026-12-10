@@ -14,6 +14,7 @@ def clean_text(text: str) -> str:
         return ""
     text = text.replace("\\n", "\n")
     text = re.sub(r"\[심화\s*#\d+\]\s*", "", text)
+    text = re.sub(r"\[복습\s*#\d+\]\s*", "", text)
     return text.strip()
 
 
@@ -1462,15 +1463,7 @@ CIRCLE_NUMS = ["①", "②", "③", "④"]
 
 
 def go_to_question(target_num: int, total_q: int) -> None:
-    clamped = max(1, min(total_q, target_num))
-    st.session_state.current_q_num = clamped
-    items = st.session_state.get("mix_items", [])
-    seed = st.session_state.get("mix_seed", 0)
-    if items and 1 <= clamped <= len(items):
-        q = items[clamped - 1]
-        st.session_state[f"jump_q_selectbox_{seed}"] = (
-            f"{q['q_num']:02d}번 [{q['q_type'][:2]}] - {q['chapter']}"
-        )
+    st.session_state.current_q_num = max(1, min(total_q, target_num))
 
 
 def get_option_explanations(q: dict) -> list[tuple[str, str, bool, str]]:
@@ -1524,11 +1517,6 @@ def build_mixed_session(mode: str, chapter: str) -> None:
     st.session_state.mix_submitted = False
     st.session_state.mix_seed = new_seed
     st.session_state.current_q_num = 1
-    if session_list:
-        first_q = session_list[0]
-        st.session_state[f"jump_q_selectbox_{new_seed}"] = (
-            f"{first_q['q_num']:02d}번 [{first_q['q_type'][:2]}] - {first_q['chapter']}"
-        )
 
 
 with st.sidebar:
@@ -1575,8 +1563,7 @@ with st.sidebar:
             f"{q['q_num']:02d}번 [{q['q_type'][:2]}] - {q['chapter']}" for q in items
         ]
         sb_key = f"jump_q_selectbox_{st.session_state.mix_seed}"
-        if sb_key not in st.session_state:
-            st.session_state[sb_key] = q_labels[cur_num - 1]
+        st.session_state[sb_key] = q_labels[cur_num - 1]
 
         def on_selectbox_change() -> None:
             picked_val = st.session_state.get(sb_key)
