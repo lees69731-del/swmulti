@@ -1,1 +1,6 @@
+[server]
+maxUploadSize = 200
+headless = true
 
+[theme]
+primaryColor = "#2563eb"
