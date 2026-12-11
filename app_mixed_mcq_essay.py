@@ -1,9 +1,10 @@
 import random
+import re
 import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="소프트웨어공학 연습문제 객관식 앱",
+    page_title="소프트웨어공학 연습문제 (객관식/주관식)",
     page_icon="📝",
     layout="wide",
 )
@@ -11,6 +12,7 @@ st.set_page_config(
 MCQ_BANK = [
     # ==================== Ch03. 계획 ====================
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-01",
         "is_book_photo": True,
@@ -32,6 +34,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-02",
         "is_book_photo": True,
@@ -53,6 +56,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-03",
         "is_book_photo": True,
@@ -74,6 +78,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-04",
         "is_book_photo": True,
@@ -100,6 +105,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-05",
         "is_book_photo": True,
@@ -126,6 +132,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-06",
         "is_book_photo": True,
@@ -147,6 +154,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-07",
         "is_book_photo": True,
@@ -168,6 +176,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-08",
         "is_book_photo": True,
@@ -189,6 +198,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-09",
         "is_book_photo": True,
@@ -210,6 +220,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-10",
         "is_book_photo": True,
@@ -231,6 +242,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-11",
         "is_book_photo": True,
@@ -252,6 +264,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-12",
         "is_book_photo": True,
@@ -278,6 +291,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-13",
         "is_book_photo": True,
@@ -304,6 +318,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-14",
         "is_book_photo": True,
@@ -330,6 +345,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-15",
         "is_book_photo": True,
@@ -351,6 +367,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-16",
         "is_book_photo": True,
@@ -377,6 +394,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-17a",
         "is_book_photo": True,
@@ -403,6 +421,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-17b",
         "is_book_photo": True,
@@ -429,6 +448,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-18a",
         "is_book_photo": True,
@@ -455,6 +475,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "book_num": "Ch03-18b",
         "is_book_photo": True,
@@ -482,6 +503,7 @@ MCQ_BANK = [
     },
     # ==================== Ch04. 요구분석 ====================
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-01",
         "is_book_photo": True,
@@ -508,6 +530,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-02",
         "is_book_photo": True,
@@ -534,6 +557,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-03",
         "is_book_photo": True,
@@ -560,6 +584,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-04",
         "is_book_photo": True,
@@ -586,6 +611,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-05",
         "is_book_photo": True,
@@ -612,6 +638,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-06",
         "is_book_photo": True,
@@ -638,6 +665,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-07",
         "is_book_photo": True,
@@ -664,6 +692,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-08",
         "is_book_photo": True,
@@ -685,6 +714,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-09",
         "is_book_photo": True,
@@ -706,6 +736,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-10",
         "is_book_photo": True,
@@ -732,6 +763,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-11",
         "is_book_photo": True,
@@ -758,6 +790,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-12",
         "is_book_photo": True,
@@ -784,6 +817,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-13",
         "is_book_photo": True,
@@ -805,6 +839,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-14",
         "is_book_photo": True,
@@ -831,6 +866,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-15",
         "is_book_photo": True,
@@ -857,6 +893,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-16",
         "is_book_photo": True,
@@ -878,6 +915,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-17",
         "is_book_photo": True,
@@ -899,6 +937,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-18a",
         "is_book_photo": True,
@@ -925,6 +964,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-18b",
         "is_book_photo": True,
@@ -951,6 +991,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-19a",
         "is_book_photo": True,
@@ -977,6 +1018,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-19b",
         "is_book_photo": True,
@@ -1003,6 +1045,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "book_num": "Ch04-20",
         "is_book_photo": True,
@@ -1030,6 +1073,7 @@ MCQ_BANK = [
     },
     # ==================== Ch05. 설계 ====================
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-01",
         "is_book_photo": True,
@@ -1051,6 +1095,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-02",
         "is_book_photo": True,
@@ -1077,6 +1122,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-03",
         "is_book_photo": True,
@@ -1103,6 +1149,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-04",
         "is_book_photo": True,
@@ -1129,6 +1176,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-05",
         "is_book_photo": True,
@@ -1143,8 +1191,9 @@ MCQ_BANK = [
         "explanation": "객체지향 분석의 정보 모델링(Rumbaugh 객체 모델링 등)에서는 개체와 관계를 표현하기 위해 E-R 다이어그램 개념이 활용됩니다.",
         "option_explanations": {
             "E-R 다이어그램은 객체지향 분석 기법의 표현 도구로 적합하지 않다.": "정답(옳지 않은 설명)입니다. 객체지향 분석의 정적/정보 모델링에서도 E-R 개념과 다이어그램이 활용됩니다.",
-            "동적 모델링 기법이 사용될 수 있다.": "상태도·시퀀스 다이어그램 등 동적 모델링이 사용됩니다.",            "데이터와 행위를 하나로 묶어 객체를 정의 내리고 추상화시키는 작업이라 할 수 있다.": "캡슐화와 추상화에 대한 옳은 설명입니다.",
-            "코드 재사용에 의한 프로그램 생산성 향상 및 요구에 따른 시스템의 쉬운 변경이 가능하다.": "객체지향 기법의 대표적 장점입니다.",
+            "동적 모델링 기법이 사용될 수 있다.",
+            "데이터와 행위를 하나로 묶어 객체를 정의 내리고 추상화시키는 작업이라 할 수 있다.",
+            "코드 재사용에 의한 프로그램 생산성 향상 및 요구에 따른 시스템의 쉬운 변경이 가능하다.",
         },
         "option_summaries": {
             "E-R 다이어그램은 객체지향 분석 기법의 표현 도구로 적합하지 않다.": "정보·객체 모델링에서 E-R 활용 가능성을 부정한 틀린 설명",
@@ -1154,6 +1203,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-06",
         "is_book_photo": True,
@@ -1180,6 +1230,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-07",
         "is_book_photo": True,
@@ -1201,6 +1252,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-08",
         "is_book_photo": True,
@@ -1227,6 +1279,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-09",
         "is_book_photo": True,
@@ -1253,6 +1306,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-10",
         "is_book_photo": True,
@@ -1279,6 +1333,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-11",
         "is_book_photo": True,
@@ -1305,6 +1360,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-12",
         "is_book_photo": True,
@@ -1326,6 +1382,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-13",
         "is_book_photo": True,
@@ -1347,6 +1404,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-14",
         "is_book_photo": True,
@@ -1373,6 +1431,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-15",
         "is_book_photo": True,
@@ -1399,6 +1458,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-16",
         "is_book_photo": True,
@@ -1425,6 +1485,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-17",
         "is_book_photo": True,
@@ -1446,6 +1507,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-18a",
         "is_book_photo": True,
@@ -1472,6 +1534,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-18b",
         "is_book_photo": True,
@@ -1493,6 +1556,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-19a",
         "is_book_photo": True,
@@ -1514,6 +1578,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-19b",
         "is_book_photo": True,
@@ -1540,6 +1605,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-20a",
         "is_book_photo": True,
@@ -1566,6 +1632,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-20b",
         "is_book_photo": True,
@@ -1592,6 +1659,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-21a",
         "is_book_photo": True,
@@ -1618,6 +1686,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-21b",
         "is_book_photo": True,
@@ -1644,6 +1713,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-22a",
         "is_book_photo": True,
@@ -1670,6 +1740,7 @@ MCQ_BANK = [
         },
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "book_num": "Ch05-22b",
         "is_book_photo": True,
@@ -1695,8 +1766,9 @@ MCQ_BANK = [
             "모든 결제 로직을 OrderService 내부에 직접 복사해 넣어 별도 클래스를 없앤다.": "기능 집중으로 응집도를 떨어뜨리는 오답",
         },
     },
-    # ==================== 추가 연습 문항 ====================
+    # ==================== 추가 객관식 문항 ====================
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "is_book_photo": False,
         "question": "타당성 분석 중 프로젝트가 관련 법령 및 저작권·오픈소스 라이선스를 위반하지 않는지 검토하는 영역은?",
@@ -1707,6 +1779,7 @@ MCQ_BANK = [
         "option_summaries": {"법적 타당성": "법규·지재권·오픈소스 라이선스 준수 여부 검토", "경제적 타당성": "투자 비용 대비 기대 이익 및 수익성 검토", "기술적 타당성": "보유 기술·인프라·성능으로 구현 가능 여부 검토", "일정 타당성": "목표 기한 내 개발 완료 가능 여부 검토"},
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "is_book_photo": False,
         "question": "타당성 분석 중 투자 비용 대비 기대 이익과 시장성을 분석해 경영 의사결정을 지원하는 영역은?",
@@ -1717,6 +1790,7 @@ MCQ_BANK = [
         "option_summaries": {"경제적 타당성": "비용-편익 분석과 시장성·투자 가치 평가", "기술적 타당성": "기술 구현 가능성과 시스템 적합성 검토", "법적 타당성": "관련 법률·규제·라이선스 위반 여부 검토", "운영적 타당성": "현업 조직 수용성과 실무 운용 가능성 검토"},
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "is_book_photo": False,
         "question": "지연되는 소프트웨어 개발 프로젝트에 인력을 뒤늦게 투입하면 신규 인력 교육과 의사소통 증가로 오히려 일정이 늦어진다는 법칙은?",
@@ -1727,6 +1801,7 @@ MCQ_BANK = [
         "option_summaries": {"Brooks의 법칙": "후반 인력 투입이 소통·교육 비용으로 일정을 오히려 늦춘다는 원리", "Boehm의 법칙": "단계가 늦어질수록 결함 수정 비용이 기하급수적으로 커진다는 원리", "Moore의 법칙": "반도체 집적도가 일정 주기마다 증가한다는 경험칙", "Conway의 법칙": "시스템 구조가 조직의 의사소통 구조를 닮는다는 원리"},
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch03. 계획",
         "is_book_photo": False,
         "question": "원시 코드 라인 수(LOC) 기법에서 낙관치(a), 중간치(m), 비관치(b)를 이용한 기대치 산출 공식으로 옳은 것은?",
@@ -1737,6 +1812,7 @@ MCQ_BANK = [
         "option_summaries": {"(a + 4m + b) / 6": "중간치(m)에 가중치 4를 주고 6으로 나누는 PERT/LOC 기대치 공식", "(a + 2m + b) / 4": "가중치 합이 6이 아닌 오답 수식", "(a + m + b) / 3": "가중치를 반영하지 않은 단순 평균식", "(2a + 3m + b) / 6": "낙관치 가중치가 과도한 오답 수식"},
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "is_book_photo": False,
         "question": "자료 사전(DD)에서 나열된 항목 중 하나만을 선택함을 나타내는 기호는?",
@@ -1747,6 +1823,7 @@ MCQ_BANK = [
         "option_summaries": {"[ | ]": "나열된 항목 중 하나를 택일(OR 선택)함을 나타내는 기호", "{ }": "해당 자료 항목의 반복 출현을 나타내는 기호", "( )": "생략 가능한 선택 항목을 감싸는 기호", "* *": "자료 사전에 설명 주석을 달 때 쓰는 기호"},
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch04. 요구분석",
         "is_book_photo": False,
         "question": "가용성(Availability)을 계산하는 올바른 수식은?",
@@ -1757,6 +1834,7 @@ MCQ_BANK = [
         "option_summaries": {"MTBF / (MTBF + MTTR)": "전체 운용+복구 시간 중 정상 가동 시간 비율인 가용성 공식", "MTTR / (MTBF + MTTR)": "고장 수리 시간 비중을 나타내는 역방향 비율", "(MTBF + MTTR) / MTTR": "가용성 정의와 다른 역수·합산 비율식", "MTTR / MTBF": "수리 시간과 고장 간 시간의 단순 비"},
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "is_book_photo": False,
         "question": "응집도(Cohesion)의 수준이 가장 높은 것부터 낮은 것 순서로 옳은 것은?",
@@ -1772,6 +1850,7 @@ MCQ_BANK = [
         "option_summaries": {"기능적 > 순차적 > 교환적 > 절차적 > 시간적 > 논리적 > 우연적": "단일 기능 응집을 최상으로 두고 우연적 응집까지 내림차순 정렬", "우연적 > 논리적 > 시간적 > 절차적 > 교환적 > 순차적 > 기능적": "역순 나열", "기능적 > 논리적 > 순차적 > 교환적 > 절차적 > 시간적 > 우연적": "논리적 응집 위치 오류", "순차적 > 기능적 > 절차적 > 교환적 > 시간적 > 논리적 > 우연적": "기능적 응집 위치 오류"},
     },
     {
+        "q_type": "mcq",
         "chapter": "Ch05. 설계",
         "is_book_photo": False,
         "question": "객체지향 설계 원칙(SOLID) 중 클래스나 모듈은 확장에는 열려 있어야 하고 변경에는 닫혀 있어야 한다는 원칙은?",
@@ -1781,530 +1860,230 @@ MCQ_BANK = [
         "option_explanations": {"개방-폐쇄 원칙(OCP)": "정답입니다.", "단일 책임 원칙(SRP)": "오답입니다.", "리스코프 치환 원칙(LSP)": "오답입니다.", "의존성 역전 원칙(DIP)": "오답입니다."},
         "option_summaries": {"개방-폐쇄 원칙(OCP)": "기존 코드 수정 없이 새 기능을 확장할 수 있게 설계하는 원칙", "단일 책임 원칙(SRP)": "클래스·모듈이 하나의 변경 이유(책임)만 가져야 하는 원칙", "리스코프 치환 원칙(LSP)": "하위 타입이 상위 타입 자리를 깨뜨리지 않고 대체 가능한 원칙", "의존성 역전 원칙(DIP)": "구체 구현이 아닌 추상화(인터페이스)에 의존하는 원칙"},
     },
-    # ==================== 확장 문항 ====================
+    # ==================== 주관식(단답·서술형) 문항 ====================
     {
+        "q_type": "essay",
         "chapter": "Ch03. 계획",
+        "book_num": "ESSAY-03-01",
         "is_book_photo": False,
-        "question": "COCOMO 모델 중 50~300 KDSI(5만~30만 라인) 규모이며, 단순형과 내장형의 중간 성격으로 데이터 처리와 실시간·복합 기능이 혼합된 개발 유형은?",
-        "answer": "Semi-Detached",
-        "options": ["Semi-Detached", "Organic", "Embedded", "Micro"],
-        "explanation": "COCOMO 기본 모드는 Organic(50 KDSI 이하), Semi-Detached(50~300 KDSI), Embedded(300 KDSI 이상)로 구분됩니다.",
-        "option_explanations": {"Semi-Detached": "정답입니다.", "Organic": "50 KDSI 이하 소규모·단순형입니다.", "Embedded": "300 KDSI 이상 대형·하드웨어 밀착형입니다.", "Micro": "표준 COCOMO 모드가 아닙니다."},
-        "option_summaries": {"Semi-Detached": "50~300 KDSI 규모의 중간형 소프트웨어 개발 모드", "Organic": "50 KDSI 이하의 소규모·단순형 개발 모드", "Embedded": "300 KDSI 이상 대형·실시간 제어 중심 개발 모드", "Micro": "COCOMO 표준 모드가 아닌 오답 보기"},
+        "input_mode": "short",
+        "question": "여러 명의 전문가에게 설문지를 보내 의견을 수렴하고, 취합된 결과를 피드백하여 합의점에 도달할 때까지 반복하는 하향식 비용 산정 기법의 명칭을 쓰시오.",
+        "answer": "델파이 기법",
+        "aliases": ["델파이 기법", "델파이", "delphi", "delphi 기법", "델파이 방법"],
+        "keywords": ["델파이"],
+        "explanation": "델파이(Delphi) 기법은 전문가 그룹의 의견을 익명으로 수집·피드백하며 편향을 줄이고 추정치를 수렴시키는 하향식 비용 산정 기법입니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch03. 계획",
+        "book_num": "ESSAY-03-02",
         "is_book_photo": False,
-        "question": "COCOMO 모델 중 300 KDSI 이상이고 하드웨어와 강하게 결합되어 있으며 엄격한 실시간 제약과 높은 신뢰성이 요구되는 시스템에 적합한 유형은?",
-        "answer": "Embedded",
-        "options": ["Embedded", "Organic", "Semi-Detached", "Agile-Lite"],
-        "explanation": "Embedded(내장형)는 300 KDSI 이상의 대형 규모와 하드웨어 결합·실시간 제어 특성이 강한 프로젝트에 해당합니다.",
-        "option_explanations": {"Embedded": "정답입니다.", "Organic": "소규모 단순형입니다.", "Semi-Detached": "중간 규모 혼합형입니다.", "Agile-Lite": "COCOMO 모드가 아닙니다."},
-        "option_summaries": {"Embedded": "300 KDSI 이상, 하드웨어 결합·실시간 제약이 큰 내장형 모드", "Organic": "50 KDSI 이하 단순형 모드", "Semi-Detached": "50~300 KDSI 중간형 모드", "Agile-Lite": "COCOMO 비용 산정 모드가 아님"},
+        "input_mode": "short",
+        "question": "CPM 네트워크에서 여러 경로 중 총 소요 기간이 가장 길어 전체 프로젝트 완료 일정을 결정하며, 여유 시간(Slack)이 0인 경로를 무엇이라 하는가?",
+        "answer": "임계 경로",
+        "aliases": ["임계 경로", "임계경로", "크리티컬 패스", "critical path", "cpm 경로"],
+        "keywords": ["임계", "경로"],
+        "explanation": "임계 경로(Critical Path)는 네트워크의 최장 소요 경로로, 이 경로의 작업이 지연되면 전체 프로젝트 완료 일정도 함께 늦어집니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch03. 계획",
+        "book_num": "ESSAY-03-03",
         "is_book_photo": False,
-        "question": "원시 코드 라인 수(LOC) 산정에서 낙관치 a = 4,000, 중간치 m = 7,000, 비관치 b = 16,000일 때 3점 추정 기대치(E)는?",
-        "answer": "8,000 LOC",
-        "options": ["8,000 LOC", "9,000 LOC", "7,000 LOC", "10,000 LOC"],
-        "explanation": "E = (4,000 + 4×7,000 + 16,000) / 6 = (4,000 + 28,000 + 16,000) / 6 = 48,000 / 6 = 8,000 LOC입니다.",
-        "option_explanations": {"8,000 LOC": "정답입니다.", "9,000 LOC": "합산이나 나눗셈 계산이 다릅니다.", "7,000 LOC": "중간치 m 값과 같습니다.", "10,000 LOC": "가중치 계산이 다릅니다."},
-        "option_summaries": {"8,000 LOC": "(4,000 + 28,000 + 16,000) / 6 = 8,000 LOC 정답", "9,000 LOC": "계산 오류가 있는 오답 수치", "7,000 LOC": "중간치(m) 단일 값", "10,000 LOC": "가중치 적용이 다른 오답 수치"},
+        "input_mode": "short",
+        "question": "지연되는 소프트웨어 개발 프로젝트에 인력을 뒤늦게 투입하면 신규 인력 교육과 의사소통 증가로 오히려 일정이 늦어진다는 원리를 일컫는 법칙의 이름은?",
+        "answer": "Brooks의 법칙",
+        "aliases": ["brooks의 법칙", "브룩스의 법칙", "brooks 법칙", "브룩스 법칙", "brooks's law"],
+        "keywords": ["brooks", "브룩스", "법칙"],
+        "explanation": "Brooks의 법칙은 개발 후반에 인력을 추가할수록 통신 경로와 교육 부담이 늘어나 일정 지연이 악화될 수 있음을 설명합니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch03. 계획",
+        "book_num": "ESSAY-03-04",
         "is_book_photo": False,
-        "question": "총 필요 공수가 180 MM이고 프로젝트 기간이 12개월일 때, 월평균 필요 투입 인원은?",
-        "answer": "15명",
-        "options": ["15명", "12명", "18명", "20명"],
-        "explanation": "필요 인원 = 총 공수(MM) ÷ 개발 기간(개월) = 180 ÷ 12 = 15명입니다.",
-        "option_explanations": {"15명": "정답입니다.", "12명": "계약 기간(개월) 수입니다.", "18명": "180 ÷ 10 계산 값입니다.", "20명": "과다 산정된 인원입니다."},
-        "option_summaries": {"15명": "180 MM ÷ 12개월 = 15명 정답", "12명": "프로젝트 기간(개월) 수치", "18명": "기간을 10개월로 잘못 잡았을 때의 값", "20명": "과다 산정된 오답 인원"},
+        "input_mode": "short",
+        "question": "원시 코드 라인 수(LOC)를 낙관치(a), 중간치(m), 비관치(b)로 추정할 때 3점 추정에 의한 기대치(E) 산출 공식을 쓰시오.",
+        "answer": "(a + 4m + b) / 6",
+        "aliases": ["(a + 4m + b) / 6", "(a+4m+b)/6", "(a + 4*m + b) / 6", "(a+4*m+b)/6"],
+        "keywords": ["4m", "6"],
+        "explanation": "3점 추정 기대치는 (낙관치 a + 4×중간치 m + 비관치 b) / 6 으로 계산합니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch03. 계획",
+        "book_num": "ESSAY-03-05",
         "is_book_photo": False,
-        "question": "프로젝트 관리 도표 중 작업을 계층적 트리 구조로 세분화하여 관리 단위를 명확히 하는 도구는?",
-        "answer": "WBS(Work Breakdown Structure)",
-        "options": ["WBS(Work Breakdown Structure)", "Gantt Chart", "Burndown Chart", "Decision Table"],
-        "explanation": "WBS는 프로젝트 산출물과 작업을 계층적으로 분해한 작업 분할 구조입니다.",
-        "option_explanations": {"WBS(Work Breakdown Structure)": "정답입니다.", "Gantt Chart": "일정 진행을 시간축 막대로 표시합니다.", "Burndown Chart": "남은 작업량 추이를 추적합니다.", "Decision Table": "조건-규칙 조합을 표로 정리합니다."},
-        "option_summaries": {"WBS(Work Breakdown Structure)": "작업을 계층적 단위로 세분화하는 작업 분할 구조", "Gantt Chart": "작업 기간과 일정을 막대 그래프로 표현하는 도표", "Burndown Chart": "스프린트·기간 내 잔여 작업량 감소 추이 차트", "Decision Table": "복합 조건별 처리 규칙을 정리하는 의사결정표"},
+        "input_mode": "long",
+        "question": "소프트웨어 프로젝트 계획 단계에서 위험 관리의 4단계 절차를 순서대로 서술하시오.",
+        "answer": "위험 식별 → 위험 분석 및 평가 → 위험 관리 계획 → 위험 감시 및 조치",
+        "aliases": ["위험 식별 → 위험 분석 및 평가 → 위험 관리 계획 → 위험 감시 및 조치"],
+        "keywords": ["식별", "분석", "계획", "감시"],
+        "explanation": "위험 관리는 잠재적 위험 요소를 찾아내는 '식별', 발생 확률과 영향도를 따지는 '분석 및 평가', 대응 방안을 세우는 '관리 계획', 실행·추적하는 '감시 및 조치' 순서로 이루어집니다.",
     },
     {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "프로젝트 일정 네트워크에서 가장 긴 경로에 속한 작업의 여유 시간(Slack / Float)은 일반적으로 얼마인가?",
-        "answer": "0",
-        "options": ["0", "1", "선행 작업 수", "전체 기간의 절반"],
-        "explanation": "임계 경로(Critical Path) 상 작업은 전체 일정을 늦추지 않고 미룰 수 있는 여유 시간이 0입니다.",
-        "option_explanations": {"0": "정답입니다.", "1": "여유 시간이 1 있으면 임계 경로가 아닙니다.", "선행 작업 수": "여유 시간과 무관합니다.", "전체 기간의 절반": "여유 시간의 일반값이 아닙니다."},
-        "option_summaries": {"0": "임계 경로 작업의 여유 시간(Slack)은 0", "1": "임계 경로 여유 시간과 다른 값", "선행 작업 수": "네트워크 연결 수로 여유 시간이 아님", "전체 기간의 절반": "여유 시간 정의와 무관한 값"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "위험 대응 전략 중 위험 발생 확률이나 영향도를 낮추기 위해 사전 예방 활동과 설계 개선을 수행하는 전략은?",
-        "answer": "위험 완화(Mitigation)",
-        "options": ["위험 완화(Mitigation)", "위험 회피(Avoidance)", "위험 전가(Transfer)", "위험 수용(Acceptance)"],
-        "explanation": "위험의 확률이나 피해 규모를 줄이기 위해 대책을 실행하는 것은 위험 완화(Mitigation)입니다.",
-        "option_explanations": {"위험 완화(Mitigation)": "정답입니다.", "위험 회피(Avoidance)": "위험 요인 자체를 제거하거나 범위를 변경해 피합니다.", "위험 전가(Transfer)": "보험·외주·계약 등으로 제3자에게 책임을 이전합니다.", "위험 수용(Acceptance)": "영향이 작거나 대응 비용이 과도할 때 감수합니다."},
-        "option_summaries": {"위험 완화(Mitigation)": "위험 발생 확률이나 영향 크기를 줄이는 예방·경감 대응", "위험 회피(Avoidance)": "위험 원인 자체를 없애거나 경로를 우회하는 대응", "위험 전가(Transfer)": "보험·계약 등으로 위험 부담을 외부에 이전하는 대응", "위험 수용(Acceptance)": "별도 경감 조치 없이 위험을 감수·대비하는 대응"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "기능 점수(FP) 산정에서 사용자에게 직접 결과나 파생 데이터를 제공하거나 외부 시스템으로 데이터를 송신하는 트랜잭션 유형은?",
-        "answer": "외부 출력(EO, External Output)",
-        "options": ["외부 출력(EO, External Output)", "외부 입력(EI, External Input)", "외부 조회(EQ, External Inquiry)", "내부 논리 파일(ILF)"],
-        "explanation": "계산·통계·요약·가공이 포함된 출력이나 외부 전송 트랜잭션은 외부 출력(EO)에 해당합니다.",
-        "option_explanations": {"외부 출력(EO, External Output)": "정답입니다.", "외부 입력(EI, External Input)": "내부 파일 데이터를 등록·수정·삭제합니다.", "외부 조회(EQ, External Inquiry)": "별도 가공 없이 조건 검색으로 조회만 합니다.", "내부 논리 파일(ILF)": "애플리케이션 내부에서 유지·관리하는 데이터 그룹입니다."},
-        "option_summaries": {"외부 출력(EO, External Output)": "계산·집계·보고서·가공 전송 등 외부 출력 트랜잭션", "외부 입력(EI, External Input)": "내부 데이터 갱신·등록·삭제 트랜잭션", "외부 조회(EQ, External Inquiry)": "단순 검색·조회 중심 트랜잭션", "내부 논리 파일(ILF)": "내부 관리 데이터 논리 파일"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "기능 점수(FP) 산정에서 별도의 계산이나 파생 로직 없이 입력된 검색 키를 바탕으로 내부/외부 파일에서 데이터를 검색해 제공하는 트랜잭션은?",
-        "answer": "외부 조회(EQ, External Inquiry)",
-        "options": ["외부 조회(EQ, External Inquiry)", "외부 입력(EI, External Input)", "외부 출력(EO, External Output)", "외부 인터페이스 파일(EIF)"],
-        "explanation": "가공·집계 없이 조건에 따른 단순 조회·검색 결과를 반환하는 기능은 외부 조회(EQ)입니다.",
-        "option_explanations": {"외부 조회(EQ, External Inquiry)": "정답입니다.", "외부 입력(EI, External Input)": "데이터 등록·수정·삭제 트랜잭션입니다.", "외부 출력(EO, External Output)": "계산·통계·가공 출력 트랜잭션입니다.", "외부 인터페이스 파일(EIF)": "외부 시스템에서 참조·연동되는 파일입니다."},
-        "option_summaries": {"외부 조회(EQ, External Inquiry)": "별도 계산·가공 없이 조건 조회 결과를 반환하는 트랜잭션", "외부 입력(EI, External Input)": "내부 데이터 변경 트랜잭션", "외부 출력(EO, External Output)": "가공·집계·보고서 출력 트랜잭션", "외부 인터페이스 파일(EIF)": "외부 연계 참조 파일"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "프로젝트 계획 단계의 타당성 분석에서 보유 인력의 기술 역량, 개발 환경, 시스템 성능·확장성으로 요구사항 구현이 가능한지 검토하는 영역은?",
-        "answer": "기술적 타당성",
-        "options": ["기술적 타당성", "경제적 타당성", "법적 타당성", "일정 타당성"],
-        "explanation": "기술적 타당성은 현재 보유하거나 확보 가능한 기술·장비·인력으로 시스템을 안정적으로 구현할 수 있는지 평가합니다.",
-        "option_explanations": {"기술적 타당성": "정답입니다.", "경제적 타당성": "비용 대비 수익성과 투자 가치를 평가합니다.", "법적 타당성": "법률·규정·저작권 준수 여부를 검토합니다.", "일정 타당성": "목표 기한 내 완료 가능성을 평가합니다."},
-        "option_summaries": {"기술적 타당성": "기술 구현 가능성, 성능·인프라 적합성 검토", "경제적 타당성": "ROI, 비용-편익 등 경제성 검토", "법적 타당성": "법규·라이선스·개인정보 규제 검토", "일정 타당성": "기간 내 일정 달성 가능성 검토"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "비용 산정 기법 중 세부 모듈이나 작업(Task) 단위로 공수와 비용을 먼저 산정한 뒤 이를 합산해 전체 프로젝트 비용을 구하는 방식은?",
-        "answer": "상향식 산정 기법(Bottom-Up)",
-        "options": ["상향식 산정 기법(Bottom-Up)", "하향식 산정 기법(Top-Down)", "델파이 기법", "전문가 판단 기법"],
-        "explanation": "작은 작업 단위별 견적을 쌓아 올리는 방식은 상향식(Bottom-Up) 산정이며, 델파이·전문가 판단은 대표적 하향식 기법입니다.",
-        "option_explanations": {"상향식 산정 기법(Bottom-Up)": "정답입니다.", "하향식 산정 기법(Top-Down)": "전체 규모를 먼저 추정하고 배분합니다.", "델파이 기법": "전문가 의견을 반복 조율하는 하향식 기법입니다.", "전문가 판단 기법": "경험 많은 전문가 추정 기반 하향식 기법입니다."},
-        "option_summaries": {"상향식 산정 기법(Bottom-Up)": "세부 작업·모듈별 공수를 산출해 합산하는 방식", "하향식 산정 기법(Top-Down)": "전체 프로젝트 규모를 먼저 어림잡아 산정하는 방식", "델파이 기법": "익명 전문가 설문·피드백 기반 하향식 추정", "전문가 판단 기법": "숙련 전문가 경험 기반 하향식 추정"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "개발 단계가 늦어질수록 소프트웨어 결함을 발견하고 수정하는 비용이 기하급수적으로 증가한다는 개념과 가장 관련이 깊은 것은?",
-        "answer": "Boehm의 법칙",
-        "options": ["Boehm의 법칙", "Brooks의 법칙", "Parkinson의 법칙", "Amdahl의 법칙"],
-        "explanation": "후반 단계일수록 결함 수정 비용이 크게 늘어나므로 초기 계획·요구·설계 단계에서 결함을 조기 발견해야 한다는 원리입니다.",
-        "option_explanations": {"Boehm의 법칙": "정답입니다.", "Brooks의 법칙": "지연 프로젝트 후반 인력 투입의 역효과를 설명합니다.", "Parkinson의 법칙": "일은 주어진 완료 기한을 채우기 위해 늘어난다는 법칙입니다.", "Amdahl의 법칙": "병렬화 시 순차 구간에 의해 속도 향상이 제한된다는 법칙입니다."},
-        "option_summaries": {"Boehm의 법칙": "후반 단계로 갈수록 결함 수정 비용이 급증한다는 원리", "Brooks의 법칙": "늦은 인력 투입으로 일정이 더 늦어진다는 원리", "Parkinson의 법칙": "주어진 시간에 맞춰 업무가 팽창한다는 법칙", "Amdahl의 법칙": "병렬 처리 속도 향상의 한계를 설명하는 법칙"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "프로젝트 계획 수립 시 각 작업의 시작·종료 시점과 선행 관계를 시간 막대 형태로 시각화해 진척률을 파악하기 쉬운 도표는?",
-        "answer": "Gantt Chart",
-        "options": ["Gantt Chart", "DFD", "Use Case Diagram", "Class Diagram"],
-        "explanation": "간트 차트(Gantt Chart)는 가로축을 시간으로 두고 작업별 일정과 진행 현황을 막대로 나타냅니다.",
-        "option_explanations": {"Gantt Chart": "정답입니다.", "DFD": "자료 흐름과 처리를 나타내는 분석 모델입니다.", "Use Case Diagram": "시스템 기능과 액터의 상호작용 모델입니다.", "Class Diagram": "정적 클래스 구조와 관계를 나타냅니다."},
-        "option_summaries": {"Gantt Chart": "시간축 위 막대 형태로 작업 일정을 시각화하는 차트", "DFD": "데이터 흐름 중심 구조적 분석 도표", "Use Case Diagram": "사용자 관점 기능 요구 모델링 도표", "Class Diagram": "객체지향 정적 구조 모델링 도표"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "위험 분석에서 위험 요소를 평가할 때 주로 함께 고려하는 두 가지 핵심 축은?",
-        "answer": "발생 확률(Likelihood)과 영향도(Impact)",
-        "options": ["발생 확률(Likelihood)과 영향도(Impact)", "코드 라인 수(LOC)와 주석 비율", "화면 색상 수와 글꼴 크기", "프로그래밍 언어 종류와 IDE 버전"],
-        "explanation": "위험 평가에서는 해당 위험이 실제로 발생할 확률과 발생 시 프로젝트·시스템에 미치는 영향도를 기준으로 우선순위를 매깁니다.",
-        "option_explanations": {"발생 확률(Likelihood)과 영향도(Impact)": "정답입니다.", "코드 라인 수(LOC)와 주석 비율": "위험 평가의 핵심 축이 아닙니다.", "화면 색상 수와 글꼴 크기": "UI 시각 요소입니다.", "프로그래밍 언어 종류와 IDE 버전": "개발 환경 속성입니다."},
-        "option_summaries": {"발생 확률(Likelihood)과 영향도(Impact)": "위험 심각도와 우선순위 산정의 핵심 두 축", "코드 라인 수(LOC)와 주석 비율": "코드 규모·주석 지표", "화면 색상 수와 글꼴 크기": "화면 시각 디자인 속성", "프로그래밍 언어 종류와 IDE 버전": "개발 언어·도구 환경 정보"},
-    },
-    {
-        "chapter": "Ch03. 계획",
-        "is_book_photo": False,
-        "question": "델파이(Delphi) 기법에서 전문가 집단이 서로 직접 대면하지 않고 조정자를 통해 의견을 제출·수렴하는 주된 이유는?",
-        "answer": "집단 사고나 권위·분위기에 의한 편향을 줄이고 독립적인 판단을 이끌어내기 위함이다.",
-        "options": [
-            "집단 사고나 권위·분위기에 의한 편향을 줄이고 독립적인 판단을 이끌어내기 위함이다.",
-            "회의실 대여 비용과 출장비를 0원으로 만들기 위함이다.",
-            "코드 자동 생성기를 실행하기 위함이다.",
-            "단위 테스트 케이스를 자동으로 생성하기 위함이다.",
-        ],
-        "explanation": "익명성과 조정자 중재를 통해 특정 인물의 목소리나 분위기에 휩쓸리지 않고 반복 수렴할 수 있습니다.",
-        "option_explanations": {
-            "집단 사고나 권위·분위기에 의한 편향을 줄이고 독립적인 판단을 이끌어내기 위함이다.": "정답입니다.",
-            "회의실 대여 비용과 출장비를 0원으로 만들기 위함이다.": "핵심 방법론적 목적이 아닙니다.",
-            "코드 자동 생성기를 실행하기 위함이다.": "비용 산정 기법과 무관합니다.",
-            "단위 테스트 케이스를 자동으로 생성하기 위함이다.": "테스트 활동과 무관합니다.",
-        },
-        "option_summaries": {
-            "집단 사고나 권위·분위기에 의한 편향을 줄이고 독립적인 판단을 이끌어내기 위함이다.": "편향 방지 및 반복 합의를 위한 델파이 기법의 핵심 목적",
-            "회의실 대여 비용과 출장비를 0원으로 만들기 위함이다.": "부차적·비핵심 설명",
-            "코드 자동 생성기를 실행하기 위함이다.": "개발 도구 관련 오답",
-            "단위 테스트 케이스를 자동으로 생성하기 위함이다.": "테스트 기법 관련 오답",
-        },
-    },
-    {
+        "q_type": "essay",
         "chapter": "Ch04. 요구분석",
+        "book_num": "ESSAY-04-01",
         "is_book_photo": False,
-        "question": "자료 사전(DD) 표기법에서 해당 자료 항목이 생략 가능(선택적)함을 나타내는 기호는?",
-        "answer": "( )",
-        "options": ["( )", "{ }", "[ | ]", "="],
-        "explanation": "자료 사전에서 ( )는 생략 가능한 항목, { }는 반복, [ | ]는 택일, =는 정의를 나타냅니다.",
-        "option_explanations": {"( )": "정답입니다.", "{ }": "반복을 나타냅니다.", "[ | ]": "택일(선택)을 나타냅니다.", "=": "항목의 정의를 나타냅니다."},
-        "option_summaries": {"( )": "생략 가능한 선택 항목을 표시하는 기호", "{ }": "반복 횟수·반복 항목을 표시하는 기호", "[ | ]": "여러 항목 중 하나를 선택하는 기호", "=": "좌변 항목을 우변 요소로 정의하는 기호"},
+        "input_mode": "short",
+        "question": "고장 간 평균 시간(MTBF)과 평균 수리 시간(MTTR)을 이용해 시스템의 가용성(Availability)을 구하는 공식을 쓰시오.",
+        "answer": "MTBF / (MTBF + MTTR)",
+        "aliases": ["MTBF / (MTBF + MTTR)", "MTBF/(MTBF+MTTR)", "mttf / (mttf + mttr)", "mttf/(mttf+mttr)"],
+        "keywords": ["mtbf", "mttr", "+"],
+        "explanation": "가용성은 전체 운용 및 수리 시간 중 정상 가동 시간의 비율로, MTBF / (MTBF + MTTR)로 산출합니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch04. 요구분석",
+        "book_num": "ESSAY-04-02",
         "is_book_photo": False,
-        "question": "자료 사전(DD) 표기법에서 특정 자료 요소가 0회 이상 반복됨을 나타내는 기호는?",
-        "answer": "{ }",
-        "options": ["{ }", "( )", "[ | ]", "+"],
-        "explanation": "{ }는 반복을 나타내며, +는 연결(AND 조합)을 의미합니다.",
-        "option_explanations": {"{ }": "정답입니다.", "( )": "생략 가능 항목 기호입니다.", "[ | ]": "택일 기호입니다.", "+": "두 요소의 연결(AND)을 나타냅니다."},
-        "option_summaries": {"{ }": "반복 출현을 나타내는 자료 사전 기호", "( )": "생략 가능 항목 기호", "[ | ]": "하나를 고르는 택일 기호", "+": "요소 간 연결(AND) 기호"},
+        "input_mode": "short",
+        "question": "자료 사전(DD) 표기법에서 나열된 항목 중 하나만을 선택(택일)함을 나타내는 기호를 쓰시오.",
+        "answer": "[ | ]",
+        "aliases": ["[ | ]", "[|]"],
+        "keywords": ["[", "|", "]"],
+        "explanation": "자료 사전에서 [ | ]는 여러 대안 중 하나를 택일함을 나타내며, { }는 반복, ( )는 생략 가능을 뜻합니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch04. 요구분석",
+        "book_num": "ESSAY-04-03",
         "is_book_photo": False,
-        "question": "자료 흐름도(DFD)의 기본 구성 요소에 해당하지 않는 것은?",
-        "answer": "클래스(Class)",
-        "options": ["클래스(Class)", "프로세스(Process)", "자료 흐름(Data Flow)", "자료 저장소(Data Store)"],
-        "explanation": "DFD의 4대 기본 구성 요소는 프로세스(Process), 자료 흐름(Data Flow), 자료 저장소(Data Store), 외부 개체(External Entity)입니다.",
-        "option_explanations": {"클래스(Class)": "정답(해당하지 않는 요소)입니다. 클래스는 객체지향 모델링 요소입니다.", "프로세스(Process)": "DFD 구성 요소입니다.", "자료 흐름(Data Flow)": "DFD 구성 요소입니다.", "자료 저장소(Data Store)": "DFD 구성 요소입니다."},
-        "option_summaries": {"클래스(Class)": "객체지향 정적 모델링 요소로 DFD 기본 요소가 아님", "프로세스(Process)": "입력을 받아 출력으로 변환하는 DFD 처리 요소", "자료 흐름(Data Flow)": "데이터 이동 경로를 나타내는 DFD 요소", "자료 저장소(Data Store)": "데이터가 보관되는 DFD 저장 요소"},
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "유스케이스 관계 중 기본 유스케이스가 수행될 때 조건에 따라 선택적으로 추가 기능을 삽입·확장하는 관계는?",
-        "answer": "<<extend>>",
-        "options": ["<<extend>>", "<<include>>", "일반화(Generalization)", "연관(Association)"],
-        "explanation": "<<extend>>는 기준 유스케이스의 특정 확장 지점(Extension Point)에서 조건 충족 시 선택적으로 수행되는 관계입니다.",
-        "option_explanations": {"<<extend>>": "정답입니다.", "<<include>>": "항상 필수로 포함·호출되는 공통 기능 관계입니다.", "일반화(Generalization)": "부모-자식 특수화/상속 관계입니다.", "연관(Association)": "액터와 유스케이스의 상호작용 연결입니다."},
-        "option_summaries": {"<<extend>>": "조건부·선택적으로 기본 유스케이스 동작을 확장하는 관계", "<<include>>": "필수적으로 포함해 수행하는 공통 기능 관계", "일반화(Generalization)": "상위·하위 유스케이스 또는 액터의 상속 관계", "연관(Association)": "액터와 유스케이스 간 참여 연결"},
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "유스케이스 관계 중 여러 유스케이스에서 공통으로 사용되는 기능을 별도 유스케이스로 분리해 반드시 포함·수행하도록 하는 관계는?",
+        "input_mode": "short",
+        "question": "유스케이스 다이어그램에서 여러 유스케이스가 공통으로 호출하는 필수 기능을 별도로 분리해 포함 실행할 때 사용하는 스테레오타입을 쓰시오.",
         "answer": "<<include>>",
-        "options": ["<<include>>", "<<extend>>", "실체화(Realization)", "의존(Dependency)"],
-        "explanation": "<<include>>는 기본 유스케이스 실행 시 포함 대상 유스케이스가 항상 수행되는 포함 관계입니다.",
-        "option_explanations": {"<<include>>": "정답입니다.", "<<extend>>": "선택적·조건부 확장 관계입니다.", "실체화(Realization)": "인터페이스나 명세를 구현하는 관계입니다.", "의존(Dependency)": "한 요소의 변경이 다른 요소에 영향을 줄 수 있는 관계입니다."},
-        "option_summaries": {"<<include>>": "공통 기능을 추출해 항상 포함 실행하는 관계", "<<extend>>": "조건부 선택 확장 관계", "실체화(Realization)": "명세·인터페이스 구현 관계", "의존(Dependency)": "변경 전파 가능성이 있는 의존 관계"},
+        "aliases": ["<<include>>", "include"],
+        "keywords": ["include"],
+        "explanation": "<<include>>는 기준 유스케이스 수행 시 포함 대상 유스케이스가 반드시 함께 수행되는 포함 관계입니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch04. 요구분석",
+        "book_num": "ESSAY-04-04",
         "is_book_photo": False,
-        "question": "어떤 시스템의 MTTF가 960시간이고 MTTR이 40시간일 때, 이 시스템의 가용성(Availability)은?",
-        "answer": "96%",
-        "options": ["96%", "95%", "94%", "90%"],
-        "explanation": "가용성 = MTTF / (MTTF + MTTR) = 960 / (960 + 40) = 960 / 1000 = 0.96 (96%)입니다.",
-        "option_explanations": {"96%": "정답입니다.", "95%": "950 / 1000 기준 값입니다.", "94%": "계산 오류가 있는 값입니다.", "90%": "900 / 1000 기준 값입니다."},
-        "option_summaries": {"96%": "960 / (960 + 40) = 0.96 → 96% 정답", "95%": "다른 수치 기준 오답", "94%": "계산 오류 오답", "90%": "다른 수치 기준 오답"},
+        "input_mode": "short",
+        "question": "요구사항이 설계, 코드, 테스트 케이스 등 후속 산출물과 어떻게 연결되는지 추적하고 변경 영향도를 파악하기 위해 작성하는 매트릭스의 약자를 쓰시오.",
+        "answer": "RTM",
+        "aliases": ["RTM", "rtm", "요구사항 추적 매트릭스"],
+        "keywords": ["rtm"],
+        "explanation": "RTM(Requirements Traceability Matrix)은 요구사항과 설계·구현·검증 산출물 간 추적성을 관리하는 표입니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch04. 요구분석",
+        "book_num": "ESSAY-04-05",
         "is_book_photo": False,
-        "question": "소프트웨어 요구사항 명세서(SRS)가 갖추어야 할 품질 특성으로 적절하지 않은 것은?",
-        "answer": "애매모호함(Ambiguity)",
-        "options": ["애매모호함(Ambiguity)", "명확성(Unambiguity)", "완전성(Completeness)", "검증 가능성(Verifiability)"],
-        "explanation": "좋은 요구사항은 명확하고, 완전하며, 일관되고, 검증 가능해야 하며 모호함은 피해야 할 결함입니다.",
-        "option_explanations": {"애매모호함(Ambiguity)": "정답(적절하지 않은 특성)입니다. 해석이 여럿으로 갈리면 안 됩니다.", "명확성(Unambiguity)": "필수 품질 특성입니다.", "완전성(Completeness)": "필수 품질 특성입니다.", "검증 가능성(Verifiability)": "테스트 등으로 충족 여부를 판정할 수 있어야 합니다."},
-        "option_summaries": {"애매모호함(Ambiguity)": "해석이 갈리는 모호성으로 SRS가 피해야 할 특성", "명확성(Unambiguity)": "단일한 의미로 해석되는 명확성", "완전성(Completeness)": "필요한 기능·제약·예외가 빠짐없이 포함된 상태", "검증 가능성(Verifiability)": "요구 충족 여부를 객관적으로 확인·시험할 수 있는 성질"},
+        "input_mode": "long",
+        "question": "기능적 요구사항과 비기능적 요구사항의 차이를 설명하고, 각각 대표적인 예시를 한 가지씩 쓰시오.",
+        "answer": "기능적 요구사항은 시스템이 수행해야 할 동작·서비스·입출력 기능을 정의하며(예: 회원 로그인 및 예약 조회), 비기능적 요구사항은 성능·보안·가용성·사용성 등 품질 속성과 제약 조건을 정의한다(예: 응답 시간 1초 이내 또는 TLS 암호화).",
+        "aliases": ["기능적 요구사항은 시스템이 수행해야 할 동작·서비스·입출력 기능을 정의하며(예: 회원 로그인 및 예약 조회), 비기능적 요구사항은 성능·보안·가용성·사용성 등 품질 속성과 제약 조건을 정의한다(예: 응답 시간 1초 이내 또는 TLS 암호화)."],
+        "keywords": ["기능", "비기능", "성능", "보안", "가용성"],
+        "explanation": "기능적 요구사항은 '무엇을 하는가(서비스·행위)'에, 비기능적 요구사항은 '얼마나 잘·안전하게·빠르게 동작하는가(성능·보안·가용성·제약)'에 초점을 맞춥니다.",
     },
     {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "요구사항 추적 매트릭스(RTM, Requirements Traceability Matrix)를 활용하는 주된 목적으로 가장 적절한 것은?",
-        "answer": "요구사항이 설계·구현·테스트 산출물과 어떻게 연결되는지 추적하고 변경 영향도를 파악하기 위함이다.",
-        "options": [
-            "요구사항이 설계·구현·테스트 산출물과 어떻게 연결되는지 추적하고 변경 영향도를 파악하기 위함이다.",
-            "원시 코드의 들여쓰기와 공백 스타일을 자동 교정하기 위함이다.",
-            "하드웨어 CPU 팬 속도를 자동 조절하기 위함이다.",
-            "데이터베이스 백업 파일을 압축 암호화하기 위함이다.",
-        ],
-        "explanation": "RTM은 요구사항의 출처부터 설계, 코드, 테스트 케이스까지의 양방향 추적성과 변경 영향 분석을 지원합니다.",
-        "option_explanations": {
-            "요구사항이 설계·구현·테스트 산출물과 어떻게 연결되는지 추적하고 변경 영향도를 파악하기 위함이다.": "정답입니다.",
-            "원시 코드의 들여쓰기와 공백 스타일을 자동 교정하기 위함이다.": "코드 포매터 역할입니다.",
-            "하드웨어 CPU 팬 속도를 자동 조절하기 위함이다.": "하드웨어 제어 기능입니다.",
-            "데이터베이스 백업 파일을 압축 암호화하기 위함이다.": "백업·보안 유틸리티 기능입니다.",
-        },
-        "option_summaries": {
-            "요구사항이 설계·구현·테스트 산출물과 어떻게 연결되는지 추적하고 변경 영향도를 파악하기 위함이다.": "산출물 간 추적성 확보 및 요구 변경 영향 분석",
-            "원시 코드의 들여쓰기와 공백 스타일을 자동 교정하기 위함이다.": "코드 스타일 포매팅 기능",
-            "하드웨어 CPU 팬 속도를 자동 조절하기 위함이다.": "하드웨어 냉각 제어 기능",
-            "데이터베이스 백업 파일을 압축 암호화하기 위함이다.": "데이터 백업·암호화 작업",
-        },
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "요구사항 도출(Elicitation) 기법 중 이해관계자들이 한자리에 모여 핵심 요구사항을 빠르게 합의·정의하기 위해 진행하는 집중 워크숍 기법은?",
-        "answer": "JAD(Joint Application Design)",
-        "options": ["JAD(Joint Application Design)", "MTBF 계산", "버블 정렬", "캐시 무효화"],
-        "explanation": "JAD는 현업 사용자, 분석가, 개발자 등 이해관계자가 공동 워크숍을 통해 요구사항을 도출·조율하는 기법입니다.",
-        "option_explanations": {"JAD(Joint Application Design)": "정답입니다.", "MTBF 계산": "신뢰성 지표 산출입니다.", "버블 정렬": "정렬 알고리즘입니다.", "캐시 무효화": "캐시 데이터 동기화 기법입니다."},
-        "option_summaries": {"JAD(Joint Application Design)": "이해관계자 참여형 공동 워크숍 기반 요구 도출 기법", "MTBF 계산": "고장 간 평균 시간 산출", "버블 정렬": "기본 정렬 알고리즘", "캐시 무효화": "캐시 데이터 동기화 기법"},
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "다음 중 비기능 요구사항(Non-Functional Requirement)에 해당하는 것은?",
-        "answer": "동시 접속자 5,000명 환경에서도 주요 API 응답 시간은 500ms 이내여야 한다.",
-        "options": [
-            "동시 접속자 5,000명 환경에서도 주요 API 응답 시간은 500ms 이내여야 한다.",
-            "회원은 상품명과 카테고리로 상품을 검색할 수 있다.",
-            "관리자는 신규 공지사항을 작성하고 게시할 수 있다.",
-            "주문 완료 시 주문 번호가 생성되고 장바구니가 비워진다.",
-        ],
-        "explanation": "동시 접속 처리와 응답 시간(500ms 이내)은 성능·확장성에 관한 비기능 요구사항입니다.",
-        "option_explanations": {
-            "동시 접속자 5,000명 환경에서도 주요 API 응답 시간은 500ms 이내여야 한다.": "정답입니다.",
-            "회원은 상품명과 카테고리로 상품을 검색할 수 있다.": "기능 요구사항입니다.",
-            "관리자는 신규 공지사항을 작성하고 게시할 수 있다.": "기능 요구사항입니다.",
-            "주문 완료 시 주문 번호가 생성되고 장바구니가 비워진다.": "기능 요구사항입니다.",
-        },
-        "option_summaries": {
-            "동시 접속자 5,000명 환경에서도 주요 API 응답 시간은 500ms 이내여야 한다.": "응답 시간·동시성 성능 기준인 비기능 요구사항",
-            "회원은 상품명과 카테고리로 상품을 검색할 수 있다.": "상품 검색 서비스 기능",
-            "관리자는 신규 공지사항을 작성하고 게시할 수 있다.": "공지사항 작성·게시 기능",
-            "주문 완료 시 주문 번호가 생성되고 장바구니가 비워진다.": "주문 처리 및 장바구니 초기화 기능",
-        },
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "유스케이스 명세서에서 기본 흐름(Basic Flow) 외에 비밀번호 오류, 잔액 부족, 입력값 누락 등 예외 상황이나 분기 처리를 기술하는 항목은?",
-        "answer": "대안 흐름(Alternative Flow) / 예외 흐름(Exception Flow)",
-        "options": [
-            "대안 흐름(Alternative Flow) / 예외 흐름(Exception Flow)",
-            "하드웨어 BOM",
-            "컴파일러 플래그",
-            "회계 감사장",
-        ],
-        "explanation": "유스케이스 명세서에는 정상 시나리오인 기본 흐름과 함께 분기·예외 처리인 대안/예외 흐름을 명시합니다.",
-        "option_explanations": {
-            "대안 흐름(Alternative Flow) / 예외 흐름(Exception Flow)": "정답입니다.",
-            "하드웨어 BOM": "부품 자재 명세서입니다.",
-            "컴파일러 플래그": "빌드 옵션입니다.",
-            "회계 감사장": "재무 장부입니다.",
-        },
-        "option_summaries": {
-            "대안 흐름(Alternative Flow) / 예외 흐름(Exception Flow)": "정상 흐름 외 분기·오류·예외 처리 시나리오",
-            "하드웨어 BOM": "자재 명세서로 유스케이스 항목이 아님",
-            "컴파일러 플래그": "빌드 옵션으로 유스케이스 항목이 아님",
-            "회계 감사장": "회계 기록 문서",
-        },
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "유스케이스 명세서의 '사전 조건(Precondition)'에 대한 설명으로 가장 적절한 것은?",
-        "answer": "해당 유스케이스가 실행되기 전에 반드시 미리 충족되어 있어야 하는 시스템 또는 데이터의 상태 조건이다.",
-        "options": [
-            "해당 유스케이스가 실행되기 전에 반드시 미리 충족되어 있어야 하는 시스템 또는 데이터의 상태 조건이다.",
-            "유스케이스 수행이 끝난 뒤 화면에 출력되는 광고 문구이다.",
-            "개발자가 사용할 IDE 테마와 단축키 설정이다.",
-            "프로젝트 종료 후 작성하는 회고록 요약이다.",
-        ],
-        "explanation": "사전 조건은 유스케이스 시작 시점에 이미 성립해야 하는 전제 조건(예: 로그인 완료, 유효한 회원 상태 등)을 의미합니다.",
-        "option_explanations": {
-            "해당 유스케이스가 실행되기 전에 반드시 미리 충족되어 있어야 하는 시스템 또는 데이터의 상태 조건이다.": "정답입니다.",
-            "유스케이스 수행이 끝난 뒤 화면에 출력되는 광고 문구이다.": "사전 조건과 무관합니다.",
-            "개발자가 사용할 IDE 테마와 단축키 설정이다.": "개발 환경 설정입니다.",
-            "프로젝트 종료 후 작성하는 회고록 요약이다.": "프로젝트 사후 문서입니다.",
-        },
-        "option_summaries": {
-            "해당 유스케이스가 실행되기 전에 반드시 미리 충족되어 있어야 하는 시스템 또는 데이터의 상태 조건이다.": "유스케이스 실행 전 선행 충족 조건",
-            "유스케이스 수행이 끝난 뒤 화면에 출력되는 광고 문구이다.": "잘못된 설명",
-            "개발자가 사용할 IDE 테마와 단축키 설정이다.": "IDE 환경 설정",
-            "프로젝트 종료 후 작성하는 회고록 요약이다.": "사후 회고 내용",
-        },
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "DFD(자료 흐름도)에서 상위 레벨(예: 문맥도 Context Diagram 또는 Level 0)의 입출력 자료 흐름과 하위 레벨의 입출력 자료 흐름이 일치하도록 유지하는 원칙은?",
-        "answer": "균형(Balancing)",
-        "options": ["균형(Balancing)", "파이프라이닝", "샤딩(Sharding)", "메모이제이션"],
-        "explanation": "상·하위 DFD 간 외부로 드나드는 자료 흐름의 이름과 개수가 일치해야 하며 이를 균형(Balancing)이라고 합니다.",
-        "option_explanations": {"균형(Balancing)": "정답입니다.", "파이프라이닝": "명령어·처리 단계 중첩 실행 기법입니다.", "샤딩(Sharding)": "데이터를 여러 DB 노드로 나누어 저장하는 기법입니다.", "메모이제이션": "연산 결과를 캐싱해 재사용하는 기법입니다."},
-        "option_summaries": {"균형(Balancing)": "상·하위 DFD 레벨 간 자료 흐름 일치 유지 원칙", "파이프라이닝": "처리 단계 병렬·중첩 실행 기법", "샤딩(Sharding)": "수평 데이터 분할 저장 기법", "메모이제이션": "계산 결과 재사용 최적화 기법"},
-    },
-    {
-        "chapter": "Ch04. 요구분석",
-        "is_book_photo": False,
-        "question": "요구사항 우선순위 결정 기법 중 필수(Must have), 중요하지만 차선(Should have), 여건 시(Could have), 이번 제외(Won't have)로 분류하는 기법은?",
-        "answer": "MoSCoW 기법",
-        "options": ["MoSCoW 기법", "COCOMO", "PERT", "K-Means"],
-        "explanation": "MoSCoW 기법은 Must, Should, Could, Won't 네 등급으로 요구사항 우선순위를 정합니다.",
-        "option_explanations": {"MoSCoW 기법": "정답입니다.", "COCOMO": "비용·공수 산정 모델입니다.", "PERT": "일정 확률·예상 기간 산정 기법입니다.", "K-Means": "군집화 알고리즘입니다."},
-        "option_summaries": {"MoSCoW 기법": "Must·Should·Could·Won't 기반 요구사항 우선순위 기법", "COCOMO": "소프트웨어 공수·비용 추정 모델", "PERT": "3점 추정 기반 일정 분석 기법", "K-Means": "비지도 학습 군집화 알고리즘"},
-    },
-    {
+        "q_type": "essay",
         "chapter": "Ch05. 설계",
+        "book_num": "ESSAY-05-01",
         "is_book_photo": False,
-        "question": "모듈 결합도 중 두 모듈이 동일한 전역 변수를 함께 참조·공유함으로써 발생하는 결합도는?",
-        "answer": "공통 결합도(Common Coupling)",
-        "options": ["공통 결합도(Common Coupling)", "자료 결합도(Data Coupling)", "스탬프 결합도(Stamp Coupling)", "내용 결합도(Content Coupling)"],
-        "explanation": "전역 데이터를 여러 모듈이 공유할 때 형성되는 결합도는 공통 결합도(Common Coupling)입니다.",
-        "option_explanations": {"공통 결합도(Common Coupling)": "정답입니다.", "자료 결합도(Data Coupling)": "단순 매개변수 값만 전달합니다.", "스탬프 결합도(Stamp Coupling)": "구조체·배열 등 복합 자료구조를 전달합니다.", "내용 결합도(Content Coupling)": "타 모듈의 내부 코드나 데이터를 직접 수정·참조합니다."},
-        "option_summaries": {"공통 결합도(Common Coupling)": "전역 변수를 여러 모듈이 공유할 때 생기는 결합", "자료 결합도(Data Coupling)": "단순 데이터 매개변수 전달 결합", "스탬프 결합도(Stamp Coupling)": "레코드·배열·구조체 전달 결합", "내용 결합도(Content Coupling)": "타 모듈 내부 직접 수정·참조 결합"},
+        "input_mode": "short",
+        "question": "한 모듈이 다른 모듈의 내부 코드나 내부 데이터를 직접 참조·수정할 때 형성되는 가장 강한 결합도의 명칭을 쓰시오.",
+        "answer": "내용 결합도",
+        "aliases": ["내용 결합도", "내용결합도", "내용 결합", "content coupling"],
+        "keywords": ["내용", "결합"],
+        "explanation": "내용 결합도(Content Coupling)는 모듈 간 의존도가 가장 높아 유지보수성과 독립성을 크게 해칩니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch05. 설계",
+        "book_num": "ESSAY-05-02",
         "is_book_photo": False,
-        "question": "모듈 결합도 중 두 모듈 간 호출 시 구조체나 배열 등 복합 자료구조를 인자로 넘길 때, 실제로는 그중 일부 필드만 사용하는 경우와 관련이 깊은 결합도는?",
-        "answer": "스탬프 결합도(Stamp Coupling)",
-        "options": ["스탬프 결합도(Stamp Coupling)", "자료 결합도(Data Coupling)", "제어 결합도(Control Coupling)", "외부 결합도(External Coupling)"],
-        "explanation": "레코드·배열·구조체 등 자료구조 형태로 데이터가 전달되는 결합은 스탬프 결합도입니다.",
-        "option_explanations": {"스탬프 결합도(Stamp Coupling)": "정답입니다.", "자료 결합도(Data Coupling)": "단순 데이터 항목 전달입니다.", "제어 결합도(Control Coupling)": "제어 플래그·명령 인자로 흐름을 제어합니다.", "외부 결합도(External Coupling)": "외부 통신 프로토콜·전역 환경 변수를 공유합니다."},
-        "option_summaries": {"스탬프 결합도(Stamp Coupling)": "배열·레코드·구조체 등 자료구조 전달 시 나타나는 결합", "자료 결합도(Data Coupling)": "단순 변수 값만 주고받는 결합", "제어 결합도(Control Coupling)": "실행 흐름을 제어하는 인자 전달 결합", "외부 결합도(External Coupling)": "외부 장치·프로토콜·외부 전역 요소 공유 결합"},
+        "input_mode": "short",
+        "question": "모듈 내부 구성 요소들이 하나의 명확하고 단일한 기능을 수행하기 위해 모여 있을 때 가장 높은 수준의 응집도를 무엇이라 하는가?",
+        "answer": "기능적 응집도",
+        "aliases": ["기능적 응집도", "기능적응집도", "기능적 응집", "functional cohesion"],
+        "keywords": ["기능적", "응집"],
+        "explanation": "기능적 응집도(Functional Cohesion)는 모듈 내 모든 요소가 단일 기능을 완결하는 데 기여하는 가장 바람직한 응집도입니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch05. 설계",
+        "book_num": "ESSAY-05-03",
         "is_book_photo": False,
-        "question": "모듈 결합도 중 한 모듈이 다른 모듈의 내부 코드, 내부 변수, 진입점 등을 직접 참조하거나 변경하는 가장 강한 결합도는?",
-        "answer": "내용 결합도(Content Coupling)",
-        "options": ["내용 결합도(Content Coupling)", "자료 결합도(Data Coupling)", "제어 결합도(Control Coupling)", "공통 결합도(Common Coupling)"],
-        "explanation": "다른 모듈의 내부 구현이나 데이터에 직접 개입하는 내용 결합도(Content Coupling)는 가장 강한(바람직하지 않은) 결합도입니다.",
-        "option_explanations": {"내용 결합도(Content Coupling)": "정답입니다.", "자료 결합도(Data Coupling)": "가장 약한 바람직한 결합도 중 하나입니다.", "제어 결합도(Control Coupling)": "제어 신호/플래그 전달 결합입니다.", "공통 결합도(Common Coupling)": "전역 데이터 공유 결합입니다."},
-        "option_summaries": {"내용 결합도(Content Coupling)": "타 모듈 내부를 직접 수정·참조하는 가장 강한 결합", "자료 결합도(Data Coupling)": "단순 데이터 값 전달 결합", "제어 결합도(Control Coupling)": "제어 흐름 결정 인자 전달 결합", "공통 결합도(Common Coupling)": "전역 데이터 공유 결합"},
+        "input_mode": "short",
+        "question": "객체지향 설계 원칙(SOLID) 중 소프트웨어 요소는 확장에는 열려 있어야 하고 변경에는 닫혀 있어야 한다는 원칙을 쓰시오.",
+        "answer": "개방-폐쇄 원칙(OCP)",
+        "aliases": ["개방-폐쇄 원칙(OCP)", "개방폐쇄 원칙", "개방-폐쇄 원칙", "ocp", "open-closed principle"],
+        "keywords": ["개방", "폐쇄", "ocp"],
+        "explanation": "개방-폐쇄 원칙(OCP)은 기존 코드를 수정하지 않으면서 새로운 기능을 추가·확장할 수 있도록 설계하는 원칙입니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch05. 설계",
+        "book_num": "ESSAY-05-04",
         "is_book_photo": False,
-        "question": "모듈 응집도 중 모듈 내 요소들이 서로 다른 기능을 수행하지만, 단지 '같은 시점(예: 초기화, 종료, 에러 처리)'에 실행된다는 이유로 묶인 응집도는?",
-        "answer": "시간적 응집도(Temporal Cohesion)",
-        "options": ["시간적 응집도(Temporal Cohesion)", "기능적 응집도(Functional Cohesion)", "순차적 응집도(Sequential Cohesion)", "교환적 응집도(Communicational Cohesion)"],
-        "explanation": "초기화(init)나 종료(cleanup)처럼 특정 시간에 함께 수행될 작업들을 모은 것은 시간적 응집도입니다.",
-        "option_explanations": {"시간적 응집도(Temporal Cohesion)": "정답입니다.", "기능적 응집도(Functional Cohesion)": "단일 명확한 기능을 수행합니다.", "순차적 응집도(Sequential Cohesion)": "한 활동의 출력이 다음 활동의 입력이 됩니다.", "교환적 응집도(Communicational Cohesion)": "동일한 입력·출력 데이터를 사용합니다."},
-        "option_summaries": {"시간적 응집도(Temporal Cohesion)": "초기화·종료 등 특정 시점에 함께 실행될 요소들을 묶은 응집", "기능적 응집도(Functional Cohesion)": "단일 기능을 완결적으로 수행하는 가장 높은 응집", "순차적 응집도(Sequential Cohesion)": "앞 단계 출력이 뒷 단계 입력으로 이어지는 응집", "교환적 응집도(Communicational Cohesion)": "동일 입출력 데이터를 다루는 요소들을 묶은 응집"},
+        "input_mode": "short",
+        "question": "애플리케이션을 모델(Model), 뷰(View), 컨트롤러(Controller)로 나누어 데이터·화면·제어 책임을 분리하는 아키텍처 패턴의 약자를 쓰시오.",
+        "answer": "MVC",
+        "aliases": ["MVC", "mvc", "model-view-controller", "model view controller"],
+        "keywords": ["mvc"],
+        "explanation": "MVC 패턴은 상태·데이터(Model), 사용자 인터페이스(View), 입력 처리·제어 흐름(Controller)을 분리해 유지보수성을 높입니다.",
     },
     {
+        "q_type": "essay",
         "chapter": "Ch05. 설계",
+        "book_num": "ESSAY-05-05",
         "is_book_photo": False,
-        "question": "모듈 응집도 중 한 활동의 출력 데이터가 다음 활동의 입력 데이터로 파이프라인처럼 이어지는 응집도는?",
-        "answer": "순차적 응집도(Sequential Cohesion)",
-        "options": ["순차적 응집도(Sequential Cohesion)", "우연적 응집도(Coincidental Cohesion)", "논리적 응집도(Logical Cohesion)", "시간적 응집도(Temporal Cohesion)"],
-        "explanation": "데이터 변환 단계가 순차적으로 연결되어 앞 처리의 결과가 뒤 처리의 입력이 되는 구조는 순차적 응집도입니다.",
-        "option_explanations": {"순차적 응집도(Sequential Cohesion)": "정답입니다.", "우연적 응집도(Coincidental Cohesion)": "관련 없는 요소들이 무작위로 모인 가장 낮은 응집입니다.", "논리적 응집도(Logical Cohesion)": "유사한 분류·성격의 여러 기능을 한데 묶은 응집입니다.", "시간적 응집도(Temporal Cohesion)": "동일 시간대 실행 작업 묶음입니다."},
-        "option_summaries": {"순차적 응집도(Sequential Cohesion)": "전 단계 출력이 다음 단계 입력으로 연결되는 응집", "우연적 응집도(Coincidental Cohesion)": "무관한 요소들이 우연히 모인 가장 낮은 응집", "논리적 응집도(Logical Cohesion)": "유사 범주의 다중 기능을 분기 처리하는 응집", "시간적 응집도(Temporal Cohesion)": "같은 시점에 실행되는 작업 묶음 응집"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "SOLID 객체지향 설계 원칙 중 '하위 타입(Subtypes)은 언제나 자신의 기반 타입(Base Types)으로 교체할 수 있어야 한다'는 원칙은?",
-        "answer": "리스코프 치환 원칙(LSP, Liskov Substitution Principle)",
-        "options": ["리스코프 치환 원칙(LSP, Liskov Substitution Principle)", "단일 책임 원칙(SRP)", "개방-폐쇄 원칙(OCP)", "인터페이스 분리 원칙(ISP)"],
-        "explanation": "LSP는 하위 클래스 인스턴스가 상위 클래스 타입을 대체하더라도 프로그램의 정확성과 기대 동작이 깨지지 않아야 한다는 원칙입니다.",
-        "option_explanations": {"리스코프 치환 원칙(LSP, Liskov Substitution Principle)": "정답입니다.", "단일 책임 원칙(SRP)": "클래스는 단 하나의 변경 이유만 가져야 합니다.", "개방-폐쇄 원칙(OCP)": "확장에는 열려 있고 변경에는 닫혀 있어야 합니다.", "인터페이스 분리 원칙(ISP)": "자신이 사용하지 않는 메서드에 의존하도록 강요하지 않아야 합니다."},
-        "option_summaries": {"리스코프 치환 원칙(LSP, Liskov Substitution Principle)": "하위 타입이 상위 타입을 대체해도 기존 행위를 깨뜨리지 않는 원칙", "단일 책임 원칙(SRP)": "단일 책임·변경 이유 원칙", "개방-폐쇄 원칙(OCP)": "확장 개방·수정 폐쇄 원칙", "인터페이스 분리 원칙(ISP)": "범용 비대 인터페이스 대신 역할별 분리 원칙"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "SOLID 객체지향 설계 원칙 중 '클라이언트는 자신이 사용하지 않는 인터페이스 메서드에 의존하도록 강요받지 않아야 한다'는 원칙은?",
-        "answer": "인터페이스 분리 원칙(ISP, Interface Segregation Principle)",
-        "options": ["인터페이스 분리 원칙(ISP, Interface Segregation Principle)", "의존성 역전 원칙(DIP)", "단일 책임 원칙(SRP)", "리스코프 치환 원칙(LSP)"],
-        "explanation": "ISP는 거대한 인터페이스 하나보다 클라이언트가 실제로 사용하는 기능 위주로 작고 구체적인 인터페이스로 나눌 것을 권장합니다.",
-        "option_explanations": {"인터페이스 분리 원칙(ISP, Interface Segregation Principle)": "정답입니다.", "의존성 역전 원칙(DIP)": "구체 클래스가 아닌 추상화에 의존해야 합니다.", "단일 책임 원칙(SRP)": "단일 책임 원칙입니다.", "리스코프 치환 원칙(LSP)": "하위 타입 치환 가능성 원칙입니다."},
-        "option_summaries": {"인터페이스 분리 원칙(ISP, Interface Segregation Principle)": "불필요한 메서드 의존을 피하도록 인터페이스를 잘게 나누는 원칙", "의존성 역전 원칙(DIP)": "추상화 의존 원칙", "단일 책임 원칙(SRP)": "단일 책임 원칙", "리스코프 치환 원칙(LSP)": "하위 타입 치환 원칙"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "SOLID 객체지향 설계 원칙 중 '고수준 모듈은 저수준 모듈에 의존해서는 안 되며, 둘 다 추상화에 의존해야 한다'는 원칙은?",
-        "answer": "의존성 역전 원칙(DIP, Dependency Inversion Principle)",
-        "options": ["의존성 역전 원칙(DIP, Dependency Inversion Principle)", "개방-폐쇄 원칙(OCP)", "인터페이스 분리 원칙(ISP)", "단일 책임 원칙(SRP)"],
-        "explanation": "DIP는 정책·비즈니스 로직(고수준)과 세부 구현(저수준)이 구체 구현이 아닌 인터페이스·추상 클래스에 의존하게 합니다.",
-        "option_explanations": {"의존성 역전 원칙(DIP, Dependency Inversion Principle)": "정답입니다.", "개방-폐쇄 원칙(OCP)": "확장에 열리고 변경에 닫혀 있어야 합니다.", "인터페이스 분리 원칙(ISP)": "인터페이스를 용도별로 분리합니다.", "단일 책임 원칙(SRP)": "단일 책임 원칙입니다."},
-        "option_summaries": {"의존성 역전 원칙(DIP, Dependency Inversion Principle)": "구체 구현 대신 추상화(인터페이스)에 의존하도록 하는 원칙", "개방-폐쇄 원칙(OCP)": "확장 개방·수정 폐쇄 원칙", "인터페이스 분리 원칙(ISP)": "인터페이스 세분화 원칙", "단일 책임 원칙(SRP)": "단일 책임 원칙"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "소프트웨어 아키텍처 패턴 중 애플리케이션을 모델(Model), 뷰(View), 컨트롤러(Controller)로 분리해 데이터·화면·제어 흐름의 책임을 나누는 패턴은?",
-        "answer": "MVC(Model-View-Controller)",
-        "options": ["MVC(Model-View-Controller)", "Pipe and Filter", "Peer-to-Peer", "Master-Slave"],
-        "explanation": "MVC 패턴은 도메인 데이터·상태(Model), 사용자 화면 표시(View), 입력 처리 및 흐름 제어(Controller)를 분리합니다.",
-        "option_explanations": {"MVC(Model-View-Controller)": "정답입니다.", "Pipe and Filter": "데이터 스트림을 단계별 필터로 가공 전달합니다.", "Peer-to-Peer": "동등한 노드 간 직접 자원을 공유합니다.", "Master-Slave": "제어·조정 주체와 종속 작업 노드로 구성합니다."},
-        "option_summaries": {"MVC(Model-View-Controller)": "데이터(Model), 화면(View), 제어(Controller) 책임 분리 패턴", "Pipe and Filter": "순차 데이터 변환 스트림 파이프라인 패턴", "Peer-to-Peer": "대등 노드 간 분산 공유 구조", "Master-Slave": "마스터 제어 및 슬레이브 수행 구조"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "소프트웨어 아키텍처 패턴 중 시스템을 프레젠테이션 계층, 비즈니스 로직 계층, 데이터 접근 계층 등 수평적 역할 계층으로 구성하는 패턴은?",
-        "answer": "계층형 아키텍처(Layered Architecture)",
-        "options": ["계층형 아키텍처(Layered Architecture)", "이벤트 버스(Event Bus)", "블랙보드(Blackboard)", "마이크로커널(Microkernel)"],
-        "explanation": "계층형 아키텍처는 각 계층이 인접 계층의 서비스를 활용하며 관심사를 수평적으로 분리합니다.",
-        "option_explanations": {"계층형 아키텍처(Layered Architecture)": "정답입니다.", "이벤트 버스(Event Bus)": "이벤트 발행·구독 기반 비동기 통신 중심입니다.", "블랙보드(Blackboard)": "공유 지식 저장소에 여러 지식 소스가 협력해 문제를 풉니다.", "마이크로커널(Microkernel)": "최소 핵심 커널과 플러그인 모듈로 확장합니다."},
-        "option_summaries": {"계층형 아키텍처(Layered Architecture)": "표현·비즈니스·데이터 등 수평 계층으로 관심사를 분리하는 구조", "이벤트 버스(Event Bus)": "이벤트 기반 발행-구독 결합 구조", "블랙보드(Blackboard)": "공유 메모리 기반 다중 에이전트/모듈 협업 구조", "마이크로커널(Microkernel)": "핵심 커널과 플러그인 확장 모듈 구조"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "객체지향 설계 원리 중 객체 내부의 상태(데이터)와 행위(메서드)를 외부에서 함부로 접근하지 못하도록 감추어 보호하는 성질과 가장 밀접한 것은?",
-        "answer": "정보 은닉(Information Hiding)",
-        "options": ["정보 은닉(Information Hiding)", "다중 상속(Multiple Inheritance)", "동적 로딩(Dynamic Loading)", "루프 언롤링(Loop Unrolling)"],
-        "explanation": "정보 은닉은 변경 가능성이 큰 내부 구현과 데이터를 숨기고 안전한 인터페이스만 노출해 모듈 독립성을 높입니다.",
-        "option_explanations": {"정보 은닉(Information Hiding)": "정답입니다.", "다중 상속(Multiple Inheritance)": "여러 부모 클래스로부터 상속받는 기능입니다.", "동적 로딩(Dynamic Loading)": "실행 시점에 모듈을 메모리에 적재하는 기법입니다.", "루프 언롤링(Loop Unrolling)": "반복문을 펼쳐 분기 오버헤드를 줄이는 최적화입니다."},
-        "option_summaries": {"정보 은닉(Information Hiding)": "내부 구현과 데이터를 숨겨 외부 변경 영향을 줄이는 원리", "다중 상속(Multiple Inheritance)": "복수 상위 클래스 상속 기법", "동적 로딩(Dynamic Loading)": "런타임 모듈 적재 기법", "루프 언롤링(Loop Unrolling)": "컴파일·성능 최적화 기법"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "두 시스템 A와 B가 직렬로 연결되어 있고, 시스템 A의 가용성이 0.99, 시스템 B의 가용성이 0.98일 때 두 시스템이 모두 정상 동작해야 하는 전체 직렬 가용성은?",
-        "answer": "0.9702 (97.02%)",
-        "options": ["0.9702 (97.02%)", "0.9998 (99.98%)", "0.9850 (98.50%)", "0.0002 (0.02%)"],
-        "explanation": "직렬 연결된 요소들이 모두 동작해야 할 때 전체 가용성은 각 가용성의 곱입니다. 0.99 × 0.98 = 0.9702(97.02%)입니다.",
-        "option_explanations": {"0.9702 (97.02%)": "정답입니다.", "0.9998 (99.98%)": "병렬 이중화 공식(1 - 0.01×0.02)을 적용한 값입니다.", "0.9850 (98.50%)": "단순 산술평균입니다.", "0.0002 (0.02%)": "동시 불능 확률입니다."},
-        "option_summaries": {"0.9702 (97.02%)": "직렬 가용성 곱 0.99 × 0.98 = 0.9702 정답", "0.9998 (99.98%)": "병렬 이중화 계산식 적용 오답", "0.9850 (98.50%)": "두 가용성의 단순 평균값", "0.0002 (0.02%)": "두 요소 동시 고장 확률"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "각각 가용성이 0.99인 두 서버를 병렬 이중화(1대만 정상이어도 서비스 가능)로 구성했을 때, 이 병렬 계층의 가용성은?",
-        "answer": "0.9999 (99.99%)",
-        "options": ["0.9999 (99.99%)", "0.9801 (98.01%)", "0.9900 (99.00%)", "0.0100 (1.00%)"],
-        "explanation": "병렬 가용성 = 1 - (1 - 0.99) × (1 - 0.99) = 1 - (0.01 × 0.01) = 1 - 0.0001 = 0.9999(99.99%)입니다.",
-        "option_explanations": {"0.9999 (99.99%)": "정답입니다.", "0.9801 (98.01%)": "직렬 곱(0.99²) 계산 값입니다.", "0.9900 (99.00%)": "단일 서버 가용성입니다.", "0.0100 (1.00%)": "단일 서버 불가용률입니다."},
-        "option_summaries": {"0.9999 (99.99%)": "1 - (0.01)² = 0.9999 병렬 이중화 가용성 정답", "0.9801 (98.01%)": "직렬 곱셈으로 계산한 오답", "0.9900 (99.00%)": "이중화 전 단일 서버 값", "0.0100 (1.00%)": "단일 서버 불가용률"},
-    },
-    {
-        "chapter": "Ch05. 설계",
-        "is_book_photo": False,
-        "question": "사용자 인터페이스(UI) 설계 시 사용자의 실수를 줄이고 예측 가능성을 높이기 위한 원칙으로 가장 적절한 것은?",
-        "answer": "일관성 유지, 명확한 피드백 제공, 오류 예방 및 쉬운 복구 지원",
-        "options": [
-            "일관성 유지, 명확한 피드백 제공, 오류 예방 및 쉬운 복구 지원",
-            "화면마다 저장·취소 버튼의 위치와 색상을 무작위로 변경",
-            "위험한 삭제 작업도 확인 창 없이 즉시 영구 삭제",
-            "입력 형식 안내 없이 에러 코드 숫자만 출력",
-        ],
-        "explanation": "UI 설계에서는 일관된 레이아웃·용어, 동작 결과에 대한 즉각적 피드백, 사전 입력 제약 및 실행 취소(Undo)/확인 절차 제공이 중요합니다.",
-        "option_explanations": {
-            "일관성 유지, 명확한 피드백 제공, 오류 예방 및 쉬운 복구 지원": "정답입니다.",
-            "화면마다 저장·취소 버튼의 위치와 색상을 무작위로 변경": "일관성을 해쳐 오조작을 유발합니다.",
-            "위험한 삭제 작업도 확인 창 없이 즉시 영구 삭제": "오류 예방 및 복구 지원에 어긋납니다.",
-            "입력 형식 안내 없이 에러 코드 숫자만 출력": "사용자 이해와 오류 해결을 어렵게 합니다.",
-        },
-        "option_summaries": {
-            "일관성 유지, 명확한 피드백 제공, 오류 예방 및 쉬운 복구 지원": "UI 사용성 향상을 위한 핵심 설계 원칙",
-            "화면마다 저장·취소 버튼의 위치와 색상을 무작위로 변경": "일관성 위배 오답",
-            "위험한 삭제 작업도 확인 창 없이 즉시 영구 삭제": "오류 예방·복구 원칙 위배 오답",
-            "입력 형식 안내 없이 에러 코드 숫자만 출력": "피드백·안내 부족 오답",
-        },
+        "input_mode": "long",
+        "question": "구체 클래스(예: PaymentService)를 내부에서 new로 직접 생성해 쓰지 않고 인터페이스와 의존성 주입(DI)으로 바꾸면 결합도가 낮아지는 이유를 설명하시오.",
+        "answer": "구체 구현 클래스에 직접 의존하지 않고 추상화(인터페이스)에 의존하게 되므로, 구현체 교체나 테스트용 목(Mock) 객체 주입이 쉬워지고 구현 변경이 호출부 코드로 전파되는 범위가 줄어들기 때문이다.",
+        "aliases": ["구체 구현 클래스에 직접 의존하지 않고 추상화(인터페이스)에 의존하게 되므로, 구현체 교체나 테스트용 목(Mock) 객체 주입이 쉬워지고 구현 변경이 호출부 코드로 전파되는 범위가 줄어들기 때문이다."],
+        "keywords": ["인터페이스", "추상", "교체", "테스트", "의존"],
+        "explanation": "의존성 역전 원칙(DIP)과 의존성 주입(DI)을 적용하면 호출 측이 구체 구현 세부사항에 묶이지 않아 확장성, 유연성, 단위 테스트 용이성이 크게 향상됩니다.",
     },
 ]
 
 CIRCLE_NUMS = ["①", "②", "③", "④"]
+
+
+def _normalize_text(txt: str) -> str:
+    cleaned = re.sub(r"\s+", " ", str(txt or "").strip().lower())
+    cleaned = re.sub(r"[`\"'.,!?;:()\[\]{}→>·\-]", "", cleaned)
+    return re.sub(r"\s+", "", cleaned)
+
+
+def evaluate_essay_answer(q: dict, user_ans: str) -> tuple[bool, str]:
+    raw = str(user_ans or "").strip()
+    if not raw:
+        return False, "입력된 답안이 없습니다."
+
+    norm_user = _normalize_text(raw)
+    aliases = q.get("aliases") or [q["answer"]]
+    norm_aliases = {_normalize_text(a) for a in aliases if str(a).strip()}
+    norm_aliases.add(_normalize_text(q["answer"]))
+
+    if norm_user in norm_aliases:
+        return True, "정답(모범답안 일치)으로 채점되었습니다."
+
+    keywords = [k.strip() for k in q.get("keywords", []) if k.strip()]
+    if keywords:
+        matched_kw = [k for k in keywords if _normalize_text(k) in norm_user]
+        ratio = len(matched_kw) / len(keywords)
+        if q.get("input_mode") == "short" and len(keywords) == 1 and ratio >= 1.0:
+            return True, f"핵심 키워드({', '.join(matched_kw)})가 일치하여 정답 처리되었습니다."
+        if q.get("input_mode") == "long" and ratio >= 0.6:
+            return True, f"핵심 키워드({', '.join(matched_kw)} / {len(keywords)}개)를 충족하여 정답 처리되었습니다."
+        if matched_kw:
+            return False, f"핵심 키워드 일부({', '.join(matched_kw)} / {len(keywords)}개)만 포함되었습니다."
+
+    return False, "모범답안과 일치하지 않습니다."
+
+
+def is_q_correct(q: dict, user_ans) -> bool:
+    if q.get("q_type", "mcq") == "essay":
+        ok, _ = evaluate_essay_answer(q, str(user_ans or ""))
+        return ok
+    return user_ans == q["answer"]
 
 
 def _lookup_option_text(mapping, q: dict, opt_txt: str):
@@ -2320,8 +2099,12 @@ def _lookup_option_text(mapping, q: dict, opt_txt: str):
     return None
 
 
-def get_filtered_mcq_pool(chapter: str = "전체", photo_only: bool = False) -> list[dict]:
+def get_filtered_pool(chapter: str = "전체", photo_only: bool = False, q_type_filter: str = "전체(객관식+주관식)") -> list[dict]:
     pool = list(MCQ_BANK)
+    if q_type_filter == "객관식만":
+        pool = [x for x in pool if x.get("q_type", "mcq") == "mcq"]
+    elif q_type_filter == "주관식만":
+        pool = [x for x in pool if x.get("q_type", "mcq") == "essay"]
     if photo_only:
         pool = [x for x in pool if x.get("is_book_photo", False)]
     if chapter != "전체":
@@ -2329,24 +2112,35 @@ def get_filtered_mcq_pool(chapter: str = "전체", photo_only: bool = False) -> 
     return pool
 
 
-def build_mcq_session(chapter: str = "전체", count: int | None = None, photo_only: bool = False):
-    pool = get_filtered_mcq_pool(chapter, photo_only)
+def build_session(
+    chapter: str = "전체",
+    count: int | None = None,
+    photo_only: bool = False,
+    q_type_filter: str = "전체(객관식+주관식)",
+):
+    pool = get_filtered_pool(chapter, photo_only, q_type_filter)
     random.shuffle(pool)
     target_count = len(pool) if count is None else min(count, len(pool))
     picked = pool[:target_count]
 
     session_items = []
     for i, item in enumerate(picked, start=1):
-        opts = list(item["options"])
-        random.shuffle(opts)
+        q_type = item.get("q_type", "mcq")
+        opts = list(item.get("options", []))
+        if q_type == "mcq":
+            random.shuffle(opts)
         session_items.append({
             "q_num": i,
+            "q_type": q_type,
+            "input_mode": item.get("input_mode", "short"),
             "book_num": item.get("book_num", ""),
             "is_book_photo": item.get("is_book_photo", False),
             "chapter": item["chapter"],
             "question": item["question"],
             "answer": item["answer"],
             "options": opts,
+            "aliases": list(item.get("aliases", [])),
+            "keywords": list(item.get("keywords", [])),
             "explanation": item["explanation"],
             "option_explanations": item.get("option_explanations", {}),
             "option_summaries": item.get("option_summaries", {}),
@@ -2361,20 +2155,35 @@ def build_mcq_session(chapter: str = "전체", count: int | None = None, photo_o
     st.session_state.mcq_seed = random.randint(10000, 99999)
 
 
-def reset_mcq_all(chapter: str = "전체", count: int | None = None, photo_only: bool = False):
+def reset_all(
+    chapter: str = "전체",
+    count: int | None = None,
+    photo_only: bool = False,
+    q_type_filter: str = "전체(객관식+주관식)",
+):
     for key in list(st.session_state.keys()):
         if key.startswith("mcq_") or key == "side_q_select":
             del st.session_state[key]
-    build_mcq_session(chapter, count, photo_only)
+    build_session(chapter, count, photo_only, q_type_filter)
     st.session_state.mcq_single_mode = True
 
 
 if "mcq_items" not in st.session_state:
-    build_mcq_session("전체", photo_only=False)
+    build_session("전체", photo_only=False, q_type_filter="전체(객관식+주관식)")
 if "mcq_nav_open" not in st.session_state:
     st.session_state.mcq_nav_open = True
 if "mcq_single_mode" not in st.session_state:
     st.session_state.mcq_single_mode = True
+
+
+def has_user_answer(q: dict) -> bool:
+    qn = q["q_num"]
+    if qn not in st.session_state.mcq_user:
+        return False
+    val = st.session_state.mcq_user[qn]
+    if q.get("q_type", "mcq") == "essay":
+        return bool(str(val or "").strip())
+    return val is not None
 
 
 def is_q_graded(qn: int) -> bool:
@@ -2384,14 +2193,15 @@ def is_q_graded(qn: int) -> bool:
 def get_q_color_state(q: dict) -> str:
     qn = q["q_num"]
     if is_q_graded(qn):
-        return "correct" if st.session_state.mcq_user.get(qn) == q["answer"] else "wrong"
-    if qn in st.session_state.mcq_user:
+        return "correct" if is_q_correct(q, st.session_state.mcq_user.get(qn)) else "wrong"
+    if has_user_answer(q):
         return "answered"
     return "unanswered"
 
 
 def grade_single_question(qn: int):
-    if qn in st.session_state.mcq_user:
+    target_q = next((x for x in st.session_state.mcq_items if x["q_num"] == qn), None)
+    if target_q and has_user_answer(target_q):
         st.session_state.mcq_graded_map[qn] = True
 
 
@@ -2499,20 +2309,26 @@ def get_option_with_summary(q: dict, opt_txt: str) -> str:
 
 
 chapters = ["전체"] + sorted({x["chapter"] for x in MCQ_BANK})
-book_mcq_cnt = len([x for x in MCQ_BANK if x.get("is_book_photo")])
+book_cnt = len([x for x in MCQ_BANK if x.get("is_book_photo")])
+mcq_total_bank = len([x for x in MCQ_BANK if x.get("q_type", "mcq") == "mcq"])
+essay_total_bank = len([x for x in MCQ_BANK if x.get("q_type", "mcq") == "essay"])
 
 with st.sidebar:
-    st.header("⚙️ 객관식 문제 설정")
-    st.caption(f"등록 문항 수: {len(MCQ_BANK)}문항 · 보기(①~④) 랜덤 셔플")
+    st.header("⚙️ 문제 출제 설정")
+    st.caption(f"전체 {len(MCQ_BANK)}문항 (객관식 {mcq_total_bank} · 주관식 {essay_total_bank})")
 
+    q_type_filter = st.selectbox(
+        "문항 유형 선택",
+        ["전체(객관식+주관식)", "객관식만", "주관식만"],
+    )
     sel_ch = st.selectbox("단원 선택", chapters)
-    photo_only = st.checkbox(f"교재 사진 수록 문제만 출제 ({book_mcq_cnt}문항)", value=False)
-    avail_pool = get_filtered_mcq_pool(sel_ch, photo_only)
+    photo_only = st.checkbox(f"교재 사진 수록 문제만 출제 ({book_cnt}문항)", value=False)
+    avail_pool = get_filtered_pool(sel_ch, photo_only, q_type_filter)
     max_cnt = max(1, len(avail_pool))
     sel_cnt = st.slider("출제 문항 수", min_value=1, max_value=max_cnt, value=max_cnt, step=1)
 
-    if st.button("🔀 새 객관식 시험지 생성", use_container_width=True, type="primary"):
-        reset_mcq_all(sel_ch, sel_cnt, photo_only)
+    if st.button("🔀 새 시험지 생성", use_container_width=True, type="primary"):
+        reset_all(sel_ch, sel_cnt, photo_only, q_type_filter)
         st.rerun()
 
     st.divider()
@@ -2523,7 +2339,7 @@ with st.sidebar:
     )
     st.session_state.mcq_single_mode = view_choice == "한 문항씩 풀기"
 
-    done_cnt = len(st.session_state.mcq_user)
+    done_cnt = sum(1 for q in st.session_state.mcq_items if has_user_answer(q))
     tot_cnt = len(st.session_state.mcq_items)
     st.metric("응답 현황", f"{done_cnt} / {tot_cnt}")
     st.progress(done_cnt / tot_cnt if tot_cnt else 0)
@@ -2534,8 +2350,8 @@ with st.sidebar:
         grade_all_questions()
         st.rerun()
 
-st.title("📝 소프트웨어공학 연습문제 (객관식 전용)")
-st.write("**한 문항씩 집중 풀이**와 오른쪽 번호 이동 패널의 **채점·응답 상태 색상 표시**를 지원하는 학습용 앱입니다.")
+st.title("📝 소프트웨어공학 연습문제 (객관식/주관식)")
+st.write("**객관식 및 주관식(단답·서술형)** 입력·채점, **한 문항씩 집중 풀이**, 오른쪽 번호 이동 패널의 **채점·응답 상태 색상 표시**를 지원하는 학습용 앱입니다.")
 
 cur_q_num = st.session_state.mcq_current_q
 total_session_q = len(st.session_state.mcq_items)
@@ -2594,7 +2410,7 @@ with main_col:
     graded_total = sum(1 for q in st.session_state.mcq_items if is_q_graded(q["q_num"]))
     ok_total = sum(
         1 for q in st.session_state.mcq_items
-        if is_q_graded(q["q_num"]) and st.session_state.mcq_user.get(q["q_num"]) == q["answer"]
+        if is_q_graded(q["q_num"]) and is_q_correct(q, st.session_state.mcq_user.get(q["q_num"]))
     )
     mode_label = "한 문항씩 풀기" if st.session_state.mcq_single_mode else "전체 목록 보기"
 
@@ -2602,7 +2418,7 @@ with main_col:
     if wrong_only:
         candidate_items = [
             q for q in candidate_items
-            if not (is_q_graded(q["q_num"]) and st.session_state.mcq_user.get(q["q_num"]) == q["answer"])
+            if not (is_q_graded(q["q_num"]) and is_q_correct(q, st.session_state.mcq_user.get(q["q_num"])))
         ]
 
     if st.session_state.mcq_single_mode and candidate_items:
@@ -2622,20 +2438,23 @@ with main_col:
 
     for q in display_items:
         qn = q["q_num"]
+        q_type = q.get("q_type", "mcq")
         chosen = st.session_state.mcq_user.get(qn)
         graded_now = is_q_graded(qn)
-        correct = chosen == q["answer"]
+        answered_now = has_user_answer(q)
+        correct = is_q_correct(q, chosen)
 
         with st.container(border=True):
-            top_l, top_r = st.columns([4.5, 1.4])
+            top_l, top_r = st.columns([4.5, 1.5])
             with top_l:
                 status_tag = (
                     "🟩 채점완료·정답" if (graded_now and correct)
                     else ("🟥 채점완료·오답" if graded_now
-                    else ("🟦 답변 입력됨" if qn in st.session_state.mcq_user else "⬜ 미응답"))
+                    else ("🟦 답변 입력됨" if answered_now else "⬜ 미응답"))
                 )
+                type_badge = "주관식" if q_type == "essay" else "객관식"
                 book_badge = f" · `{q['book_num']}`" if q.get("book_num") else ""
-                st.caption(f"상태: `{status_tag}`{book_badge}")
+                st.caption(f"상태: `{status_tag}` · `{type_badge}`{book_badge}")
             with top_r:
                 st.caption(f"{q['chapter']}")
 
@@ -2651,27 +2470,49 @@ with main_col:
                 else:
                     st.info(body_txt)
 
-            labeled_opts = [f"{CIRCLE_NUMS[i]} {opt}" for i, opt in enumerate(q["options"])]
-            cur_idx = q["options"].index(chosen) if chosen in q["options"] else None
+            if q_type == "essay":
+                prev_txt = str(chosen or "")
+                input_key = f"essay_input_{st.session_state.mcq_seed}_{qn}"
+                if q.get("input_mode") == "long":
+                    typed_ans = st.text_area(
+                        label=f"주관식 답안 입력 ({qn}번)",
+                        value=prev_txt,
+                        height=110,
+                        placeholder="답안 또는 핵심 내용을 입력하세요...",
+                        key=input_key,
+                        disabled=graded_now,
+                    )
+                else:
+                    typed_ans = st.text_input(
+                        label=f"주관식 답안 입력 ({qn}번)",
+                        value=prev_txt,
+                        placeholder="정답을 입력하세요...",
+                        key=input_key,
+                        disabled=graded_now,
+                    )
+                st.session_state.mcq_user[qn] = typed_ans
+            else:
+                labeled_opts = [f"{CIRCLE_NUMS[i]} {opt}" for i, opt in enumerate(q["options"])]
+                cur_idx = q["options"].index(chosen) if chosen in q["options"] else None
 
-            picked_label = st.radio(
-                label=f"문항 {qn}",
-                options=labeled_opts,
-                index=cur_idx,
-                key=f"mcq_{st.session_state.mcq_seed}_{qn}",
-                label_visibility="collapsed",
-                disabled=graded_now,
-            )
+                picked_label = st.radio(
+                    label=f"문항 {qn}",
+                    options=labeled_opts,
+                    index=cur_idx,
+                    key=f"mcq_{st.session_state.mcq_seed}_{qn}",
+                    label_visibility="collapsed",
+                    disabled=graded_now,
+                )
 
-            if picked_label is not None:
-                st.session_state.mcq_user[qn] = picked_label.split(" ", 1)[1]
+                if picked_label is not None:
+                    st.session_state.mcq_user[qn] = picked_label.split(" ", 1)[1]
 
             act_c1, act_c2, act_c3, act_c4 = st.columns([1.6, 1.1, 1.1, 2.2])
             with act_c1:
                 if not graded_now:
                     if st.button("⚡ 바로 채점", key=f"grade_now_{st.session_state.mcq_seed}_{qn}", use_container_width=True, type="primary"):
-                        if qn not in st.session_state.mcq_user:
-                            st.warning("보기를 먼저 선택해 주세요.")
+                        if not has_user_answer(q):
+                            st.warning("답안을 먼저 선택하거나 입력해 주세요.")
                         else:
                             grade_single_question(qn)
                             st.rerun()
@@ -2692,30 +2533,45 @@ with main_col:
                         st.rerun()
 
             if graded_now:
-                ans_symbol = CIRCLE_NUMS[q["options"].index(q["answer"])]
-                if chosen is None:
-                    st.warning(f"미응답 채점 문항입니다. 정답은 **{ans_symbol} {q['answer']}** 입니다.")
-                elif correct:
-                    st.success(f"정답입니다! ({ans_symbol} {q['answer']})")
-                else:
-                    st.error(f"오답입니다. 정답은 **{ans_symbol} {q['answer']}** 입니다.")
-
-                st.markdown("**📖 전체 선택지 해설 및 보기별 핵심 요약**")
-                for idx_o, opt_txt in enumerate(q["options"]):
-                    sym = CIRCLE_NUMS[idx_o]
-                    is_ans_opt = opt_txt == q["answer"]
-                    is_user_opt = opt_txt == chosen
-                    badges = []
-                    if is_ans_opt:
-                        badges.append("정답")
-                    if is_user_opt:
-                        badges.append("내 선택")
+                if q_type == "essay":
+                    ok_e, reason_e = evaluate_essay_answer(q, str(chosen or ""))
+                    if not has_user_answer(q):
+                        st.warning(f"미응답 채점 문항입니다. 모범답안: **{q['answer']}**")
+                    elif ok_e:
+                        st.success(f"정답입니다! ({reason_e})")
                     else:
-                        badges.append("선택 안 함")
-                    badge_str = f" `{' · '.join(badges)}`"
-                    st.markdown(f"- **{sym} {opt_txt}**{badge_str}: {get_option_with_summary(q, opt_txt)}")
+                        st.error(f"오답입니다. ({reason_e}) — 모범답안: **{q['answer']}**")
 
-                st.info(f"**문항 핵심 요약:** {q['explanation']}")
+                    st.markdown(f"- **내 입력:** `{str(chosen or '').strip() or '(미입력)'}`")
+                    st.markdown(f"- **모범답안:** **{q['answer']}**")
+                    if q.get("keywords"):
+                        st.markdown(f"- **핵심 키워드:** `{', '.join(q['keywords'])}`")
+                    st.info(f"**해설 및 핵심 요약:** {q['explanation']}")
+                else:
+                    ans_symbol = CIRCLE_NUMS[q["options"].index(q["answer"])]
+                    if chosen is None:
+                        st.warning(f"미응답 채점 문항입니다. 정답은 **{ans_symbol} {q['answer']}** 입니다.")
+                    elif correct:
+                        st.success(f"정답입니다! ({ans_symbol} {q['answer']})")
+                    else:
+                        st.error(f"오답입니다. 정답은 **{ans_symbol} {q['answer']}** 입니다.")
+
+                    st.markdown("**📖 전체 선택지 해설 및 보기별 핵심 요약**")
+                    for idx_o, opt_txt in enumerate(q["options"]):
+                        sym = CIRCLE_NUMS[idx_o]
+                        is_ans_opt = opt_txt == q["answer"]
+                        is_user_opt = opt_txt == chosen
+                        badges = []
+                        if is_ans_opt:
+                            badges.append("정답")
+                        if is_user_opt:
+                            badges.append("내 선택")
+                        else:
+                            badges.append("선택 안 함")
+                        badge_str = f" `{' · '.join(badges)}`"
+                        st.markdown(f"- **{sym} {opt_txt}**{badge_str}: {get_option_with_summary(q, opt_txt)}")
+
+                    st.info(f"**문항 핵심 요약:** {q['explanation']}")
 
     st.divider()
     c1, c2, c3 = st.columns([1.2, 1.4, 1.4])
@@ -2734,7 +2590,7 @@ with main_col:
                 go_to_q(cur_q_num + 1)
                 st.rerun()
         elif st.button("🔄 전체 다시 풀기 (재셔플)", use_container_width=True):
-            reset_mcq_all(sel_ch, sel_cnt, photo_only)
+            reset_all(sel_ch, sel_cnt, photo_only, q_type_filter)
             st.rerun()
 
 with side_nav_col:
@@ -2756,8 +2612,8 @@ with side_nav_col:
             st.caption("채점: `초록` 정답 · `빨강` 오답 / 미채점: `파랑` 입력 · `회색` 미응답")
 
             q_nums = [q["q_num"] for q in st.session_state.mcq_items]
-            solved_nums = [n for n in q_nums if n in st.session_state.mcq_user]
-            unsolved_nums = [n for n in q_nums if n not in st.session_state.mcq_user]
+            solved_nums = [q["q_num"] for q in st.session_state.mcq_items if has_user_answer(q)]
+            unsolved_nums = [q["q_num"] for q in st.session_state.mcq_items if not has_user_answer(q)]
 
             m1, m2 = st.columns(2)
             m1.metric("푼 문제", f"{len(solved_nums)}")
@@ -2774,18 +2630,19 @@ with side_nav_col:
                     st.rerun()
 
             if q_nums:
+                def _fmt_q_option(n: int) -> str:
+                    item_n = next(x for x in st.session_state.mcq_items if x["q_num"] == n)
+                    if is_q_graded(n):
+                        st_txt = "정답" if is_q_correct(item_n, st.session_state.mcq_user.get(n)) else "오답"
+                    else:
+                        st_txt = "푼 문제" if has_user_answer(item_n) else "안 푼 문제"
+                    return f"{n:03d}번 — {st_txt}"
+
                 target_q = st.selectbox(
                     "번호 직접 선택",
                     options=q_nums,
                     index=max(0, min(len(q_nums) - 1, cur_q_num - 1)),
-                    format_func=lambda n: (
-                        f"{n:03d}번 — "
-                        + (
-                            ("정답" if st.session_state.mcq_user.get(n) == next(x["answer"] for x in st.session_state.mcq_items if x["q_num"] == n) else "오답")
-                            if is_q_graded(n)
-                            else ("푼 문제" if n in st.session_state.mcq_user else "안 푼 문제")
-                        )
-                    ),
+                    format_func=_fmt_q_option,
                     key="side_q_select",
                 )
                 if st.button("📍 선택 번호로 이동", key="side_go_q", use_container_width=True):
